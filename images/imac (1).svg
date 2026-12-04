@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" width="760" height="620" role="img">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#1e3a8a"/><stop offset=".45" stop-color="#7c3aed"/><stop offset="1" stop-color="#f472b6"/>
+</linearGradient>
+<radialGradient id="glow1" cx=".25" cy=".2" r=".6"><stop offset="0" stop-color="#60a5fa" stop-opacity=".9"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#fb923c" stop-opacity=".85"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
+
+<linearGradient id="chin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7aa5ff"/><stop offset="1" stop-color="#4f7fe8"/></linearGradient>
+<linearGradient id="stand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f7fe8"/><stop offset=".5" stop-color="#7aa5ff"/><stop offset="1" stop-color="#4f7fe8"/></linearGradient>
+<radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+
+<ellipse cx="380" cy="602" rx="250" ry="14" fill="url(#shadow)"/>
+<path d="M322 450 H438 L452 570 Q452 582 440 582 H320 Q308 582 308 570 Z" fill="url(#stand)"/>
+<rect x="250" y="572" width="260" height="20" rx="10" fill="url(#chin)"/>
+<rect x="60" y="30" width="640" height="430" rx="30" fill="url(#chin)"/>
+<rect x="76" y="46" width="608" height="340" rx="10" fill="#0b0b0c"/>
+<rect x="80" y="50" width="600" height="332" rx="8" fill="url(#wall)"/>
+<rect x="80" y="50" width="600" height="332" rx="8" fill="url(#glow1)"/>
+<rect x="80" y="50" width="600" height="332" rx="8" fill="url(#glow2)"/>
+<path d="M80 289.03999999999996 C 260.0 216.0, 440.0 365.4, 680 255.84 L 680 374 Q 680 382 672 382 L 88 382 Q 80 382 80 374 Z" fill="#ffffff" opacity=".12"/>
+<circle cx="380" cy="38" r="3" fill="#2b2b2e"/>
+<text x="380" y="372" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#fff" opacity=".85">iMac</text>
+</svg>

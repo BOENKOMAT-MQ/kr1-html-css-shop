@@ -1,11 +1,71 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
+ feature/html-css-start-page
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Учебный интернет-магазин</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ShopProject — интернет-магазин техники Apple</title>
+  <meta name="description" content="Интернет-магазин техники Apple: iPhone, MacBook, iPad, Apple Watch и AirPods. Официальная гарантия, доставка по адресу, оформление заявки онлайн.">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="Назаренко Максим">
+  <meta name="theme-color" content="#0071e3">
+  <link rel="canonical" href="https://boenkomat-mq.github.io/kr4-js-shop/">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShopProject">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="ShopProject — интернет-магазин техники Apple">
+  <meta property="og:description" content="Интернет-магазин техники Apple: iPhone, MacBook, iPad, Apple Watch и AirPods. Официальная гарантия, доставка по адресу, оформление заявки онлайн.">
+  <meta property="og:url" content="https://boenkomat-mq.github.io/kr4-js-shop/">
+  <meta property="og:image" content="https://boenkomat-mq.github.io/kr4-js-shop/images/phone1-800.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ShopProject — интернет-магазин техники Apple">
+  <meta name="twitter:description" content="Интернет-магазин техники Apple: iPhone, MacBook, iPad, Apple Watch и AirPods. Официальная гарантия, доставка по адресу, оформление заявки онлайн.">
+  <meta name="twitter:image" content="https://boenkomat-mq.github.io/kr4-js-shop/images/phone1-800.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "ShopProject",
+  "description": "Интернет-магазин техники Apple",
+  "url": "https://boenkomat-mq.github.io/kr4-js-shop/",
+  "image": "https://boenkomat-mq.github.io/kr4-js-shop/images/phone1-800.jpg",
+  "telephone": "+7 (900) 000-00-00",
+  "email": "info@example.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Москва",
+    "addressCountry": "RU"
+  },
+  "openingHours": "Mo-Fr 09:00-18:00"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ShopProject",
+  "url": "https://boenkomat-mq.github.io/kr4-js-shop/",
+  "inLanguage": "ru"
+}
+  </script>
+  <script>
+    /* Ставим тему до отрисовки страницы, чтобы не было вспышки */
+    try {
+      var t = localStorage.getItem('shop_theme');
+      if (!t) { t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+ main
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
+feature/html-css-start-page
 <body>
   <header>
   <div class="site-header">
@@ -73,5 +133,367 @@
   <p>&copy; 2026 Учебный проект. Все права защищены.</p>
   <p>Дисциплина: Фронтенд и бэкенд разработка</p>
 </footer>
+=======
+<body id="top">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">Shop<span>Project</span></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="icon-btn account-link" href="account.html" aria-label="Личный кабинет">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span class="account-link__badge" id="fav-badge" hidden>0</span>
+        </a>
+        <button class="icon-btn burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">Новинка</p>
+          <h1 class="hero__title">iPhone 18 Pro Max</h1>
+          <p class="hero__text">Огромный экран, 2 ТБ памяти и камера, которая видит всё. Техника Apple — с официальной гарантией.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="product.html?id=iphone-18-pro-max">Купить</a>
+            <a class="button button--secondary" href="#popular">Смотреть товары</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <picture><source type="image/webp" srcset="images/phone1-480.webp 480w, images/phone1-800.webp 800w" sizes="(max-width: 1000px) 300px, 400px"><img class="hero__image" src="images/phone1-800.jpg" srcset="images/phone1-480.jpg 480w, images/phone1-800.jpg 800w" sizes="(max-width: 1000px) 300px, 400px" width="1200" height="1681" alt="iPhone 18 Pro Max — вид спереди и сзади" fetchpriority="high" decoding="async"></picture>
+        </div>
+      </div>
+    </section>
+
+    <div class="page">
+      <section class="section section--first" id="ecosystem">
+        <h2 class="section__title">Вся экосистема Apple</h2>
+        <p class="section__lead">Выберите технику, которая будет работать вместе.</p>
+        <div class="tiles">
+        <article class="tile tile--dark">
+          <h3 class="tile__title">MacBook Pro</h3>
+          <p class="tile__text">Мощь для профессионалов.</p>
+          <div class="tile__links">
+            <a class="link-arrow" href="catalog.html?cat=mac" aria-label="Подробнее: MacBook Pro">Подробнее</a>
+            <a class="link-arrow" href="order.html" aria-label="Купить: MacBook Pro">Купить</a>
+          </div>
+          <img class="tile__image" src="images/macbook-pro.svg" width="800" height="460" alt="MacBook Pro" loading="lazy" decoding="async">
+        </article>
+        <article class="tile">
+          <h3 class="tile__title">iPad Pro</h3>
+          <p class="tile__text">Тонкий. Лёгкий. Мощный.</p>
+          <div class="tile__links">
+            <a class="link-arrow" href="catalog.html?cat=ipad" aria-label="Подробнее: iPad Pro">Подробнее</a>
+            <a class="link-arrow" href="order.html" aria-label="Купить: iPad Pro">Купить</a>
+          </div>
+          <img class="tile__image" src="images/ipad.svg" width="720" height="530" alt="iPad Pro" loading="lazy" decoding="async">
+        </article>
+        <article class="tile">
+          <h3 class="tile__title">Apple Watch Ultra</h3>
+          <p class="tile__text">Для спорта и приключений.</p>
+          <div class="tile__links">
+            <a class="link-arrow" href="catalog.html?cat=watch" aria-label="Подробнее: Apple Watch Ultra">Подробнее</a>
+            <a class="link-arrow" href="order.html" aria-label="Купить: Apple Watch Ultra">Купить</a>
+          </div>
+          <img class="tile__image" src="images/watch.svg" width="400" height="570" alt="Apple Watch Ultra" loading="lazy" decoding="async">
+        </article>
+        <article class="tile tile--dark">
+          <h3 class="tile__title">AirPods Pro</h3>
+          <p class="tile__text">Чистый звук без шума.</p>
+          <div class="tile__links">
+            <a class="link-arrow" href="catalog.html?cat=audio" aria-label="Подробнее: AirPods Pro">Подробнее</a>
+            <a class="link-arrow" href="order.html" aria-label="Купить: AirPods Pro">Купить</a>
+          </div>
+          <img class="tile__image" src="images/airpods.svg" width="640" height="470" alt="AirPods Pro" loading="lazy" decoding="async">
+        </article>
+        </div>
+        <p class="section__more">
+          <a class="link-arrow" href="category.html">Все категории</a>
+          <a class="link-arrow" href="order.html">Оставить заявку</a>
+        </p>
+      </section>
+
+      <section class="stats" aria-label="Магазин в цифрах">
+        <div class="stats__item"><span class="stats__value" data-count="15000" data-suffix="+">0</span><span class="stats__label">довольных клиентов</span></div>
+        <div class="stats__item"><span class="stats__value" data-count="8">0</span><span class="stats__label">лет на рынке</span></div>
+        <div class="stats__item"><span class="stats__value" data-count="1200" data-suffix="+">0</span><span class="stats__label">товаров в наличии</span></div>
+        <div class="stats__item"><span class="stats__value" data-count="98" data-suffix="%">0</span><span class="stats__label">рекомендуют нас друзьям</span></div>
+      </section>
+
+      <section class="section" id="popular">
+        <h2 class="section__title">Популярные товары</h2>
+        <p class="section__lead">То, что покупают чаще всего.</p>
+        <div class="products-grid">
+          <article class="product-card" data-id="iphone-18-pro-max" data-cat="iphone" data-price="180000">
+            <a class="product-card__media product-card__media--dark" href="product.html?id=iphone-18-pro-max" tabindex="-1" aria-hidden="true">
+              <span class="product-card__badge">Хит</span>
+              <picture><source type="image/webp" srcset="images/phone1-480.webp 480w, images/phone1-800.webp 800w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 380px"><img class="product-card__image" src="images/phone1-800.jpg" srcset="images/phone1-480.jpg 480w, images/phone1-800.jpg 800w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 380px" width="1200" height="1681" alt="iPhone 18 Pro Max" loading="lazy" decoding="async"></picture>
+            </a>
+            <button class="fav-btn" type="button" data-fav="iphone-18-pro-max" aria-pressed="false" aria-label="Добавить в избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="product-card__body">
+              <p class="product-card__category">iPhone</p>
+              <h3 class="product-card__title"><a href="product.html?id=iphone-18-pro-max">iPhone 18 Pro Max</a></h3>
+              <p class="product-card__description">Флагман на 2 ТБ памяти</p>
+              <p class="product-card__price">180 000 руб.</p>
+              <div class="product-card__actions">
+                <a class="button button--primary button--small" href="product.html?id=iphone-18-pro-max" aria-label="Подробнее iPhone 18 Pro Max">Подробнее</a>
+                <button class="button button--secondary button--small product-card__button" type="button" data-product="iPhone 18 Pro Max" aria-label="Заказать iPhone 18 Pro Max">Заказать</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card product-card--discount" data-id="iphone-15" data-cat="iphone" data-price="75000">
+            <a class="product-card__media product-card__media--photo" href="product.html?id=iphone-15" tabindex="-1" aria-hidden="true">
+              <span class="product-card__badge product-card__badge--discount">Скидка</span>
+              <picture><source type="image/webp" srcset="images/iphone-15-480.webp 480w, images/iphone-15-800.webp 800w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 380px"><img class="product-card__image" src="images/iphone-15-800.jpg" srcset="images/iphone-15-480.jpg 480w, images/iphone-15-800.jpg 800w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 380px" width="2000" height="1500" alt="iPhone 15" loading="lazy" decoding="async"></picture>
+            </a>
+            <button class="fav-btn" type="button" data-fav="iphone-15" aria-pressed="false" aria-label="Добавить в избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="product-card__body">
+              <p class="product-card__category">iPhone</p>
+              <h3 class="product-card__title"><a href="product.html?id=iphone-15">iPhone 15</a></h3>
+              <p class="product-card__description">iPhone 15 на 2 ТБ</p>
+              <p class="product-card__price">75 000 руб.<span class="product-card__old-price">89 990 руб.</span></p>
+              <div class="product-card__actions">
+                <a class="button button--primary button--small" href="product.html?id=iphone-15" aria-label="Подробнее iPhone 15">Подробнее</a>
+                <button class="button button--secondary button--small product-card__button" type="button" data-product="iPhone 15" aria-label="Заказать iPhone 15">Заказать</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-id="iphone-18-duo" data-cat="iphone" data-price="300000">
+            <a class="product-card__media product-card__media--photo" href="product.html?id=iphone-18-duo" tabindex="-1" aria-hidden="true">
+              <span class="product-card__badge product-card__badge--new">Новинка</span>
+              <picture><source type="image/webp" srcset="images/iphone-18-duo-480.webp 480w, images/iphone-18-duo-800.webp 800w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 380px"><img class="product-card__image" src="images/iphone-18-duo-800.jpg" srcset="images/iphone-18-duo-480.jpg 480w, images/iphone-18-duo-800.jpg 800w" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 380px" width="2000" height="1500" alt="iPhone 18 Duo" loading="lazy" decoding="async"></picture>
+            </a>
+            <button class="fav-btn" type="button" data-fav="iphone-18-duo" aria-pressed="false" aria-label="Добавить в избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="product-card__body">
+              <p class="product-card__category">iPhone</p>
+              <h3 class="product-card__title"><a href="product.html?id=iphone-18-duo">iPhone 18 Duo</a></h3>
+              <p class="product-card__description">Складной iPhone на 2 ТБ</p>
+              <p class="product-card__price">300 000 руб.</p>
+              <div class="product-card__actions">
+                <a class="button button--primary button--small" href="product.html?id=iphone-18-duo" aria-label="Подробнее iPhone 18 Duo">Подробнее</a>
+                <button class="button button--secondary button--small product-card__button" type="button" data-product="iPhone 18 Duo" aria-label="Заказать iPhone 18 Duo">Заказать</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-id="macbook-air-13" data-cat="mac" data-price="119990">
+            <a class="product-card__media product-card__media--plain" href="product.html?id=macbook-air-13" tabindex="-1" aria-hidden="true">
+              <span class="product-card__badge">Хит</span>
+              <img class="product-card__image" src="images/macbook-air.svg" width="800" height="460" alt="MacBook Air 13 дюймов" loading="lazy" decoding="async">
+            </a>
+            <button class="fav-btn" type="button" data-fav="macbook-air-13" aria-pressed="false" aria-label="Добавить в избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="product-card__body">
+              <p class="product-card__category">Mac</p>
+              <h3 class="product-card__title"><a href="product.html?id=macbook-air-13">MacBook Air 13"</a></h3>
+              <p class="product-card__description">Лёгкий и тихий</p>
+              <p class="product-card__price">119 990 руб.</p>
+              <div class="product-card__actions">
+                <a class="button button--primary button--small" href="product.html?id=macbook-air-13" aria-label="Подробнее MacBook Air 13\">Подробнее</a>
+                <button class="button button--secondary button--small product-card__button" type="button" data-product="MacBook Air 13"">Заказать</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-id="ipad-pro-13" data-cat="ipad" data-price="129990">
+            <a class="product-card__media product-card__media--plain" href="product.html?id=ipad-pro-13" tabindex="-1" aria-hidden="true">
+              <span class="product-card__badge product-card__badge--new">Новинка</span>
+              <img class="product-card__image" src="images/ipad.svg" width="720" height="530" alt="iPad Pro 13 дюймов" loading="lazy" decoding="async">
+            </a>
+            <button class="fav-btn" type="button" data-fav="ipad-pro-13" aria-pressed="false" aria-label="Добавить в избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="product-card__body">
+              <p class="product-card__category">iPad</p>
+              <h3 class="product-card__title"><a href="product.html?id=ipad-pro-13">iPad Pro 13"</a></h3>
+              <p class="product-card__description">Планшет мощнее многих ноутбуков</p>
+              <p class="product-card__price">129 990 руб.</p>
+              <div class="product-card__actions">
+                <a class="button button--primary button--small" href="product.html?id=ipad-pro-13" aria-label="Подробнее iPad Pro 13\">Подробнее</a>
+                <button class="button button--secondary button--small product-card__button" type="button" data-product="iPad Pro 13"">Заказать</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card product-card--discount" data-id="airpods-pro" data-cat="audio" data-price="24990">
+            <a class="product-card__media product-card__media--plain" href="product.html?id=airpods-pro" tabindex="-1" aria-hidden="true">
+              <span class="product-card__badge product-card__badge--discount">Скидка</span>
+              <img class="product-card__image" src="images/airpods.svg" width="640" height="470" alt="AirPods Pro" loading="lazy" decoding="async">
+            </a>
+            <button class="fav-btn" type="button" data-fav="airpods-pro" aria-pressed="false" aria-label="Добавить в избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            <div class="product-card__body">
+              <p class="product-card__category">Аудио</p>
+              <h3 class="product-card__title"><a href="product.html?id=airpods-pro">AirPods Pro</a></h3>
+              <p class="product-card__description">Шумоподавление и чистый звук</p>
+              <p class="product-card__price">24 990 руб.<span class="product-card__old-price">29 990 руб.</span></p>
+              <div class="product-card__actions">
+                <a class="button button--primary button--small" href="product.html?id=airpods-pro" aria-label="Подробнее AirPods Pro">Подробнее</a>
+                <button class="button button--secondary button--small product-card__button" type="button" data-product="AirPods Pro" aria-label="Заказать AirPods Pro">Заказать</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p style="text-align:center;margin-top:24px"><a class="button button--secondary" href="catalog.html">Весь каталог</a></p>
+      </section>
+
+      <section class="section" id="advantages">
+        <h2 class="section__title">Почему выбирают нас</h2>
+        <ul class="advantages-list">
+          <li class="advantages-list__item"><svg class="advantages-list__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="advantages-list__title">Оригинальная техника</span><span class="advantages-list__text">Только новые устройства из официальных поставок.</span></li>
+          <li class="advantages-list__item"><svg class="advantages-list__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="advantages-list__title">Гарантия 12 месяцев</span><span class="advantages-list__text">Заменим или отремонтируем, если что-то пойдёт не так.</span></li>
+          <li class="advantages-list__item"><svg class="advantages-list__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.800"/><circle cx="17" cy="18" r="1.800"/></svg><span class="advantages-list__title">Быстрая доставка</span><span class="advantages-list__text">По Москве от 1 дня, по России — 2–5 дней.</span></li>
+          <li class="advantages-list__item"><svg class="advantages-list__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span class="advantages-list__title">Trade-in</span><span class="advantages-list__text">Сдайте старый смартфон и получите скидку на новый.</span></li>
+        </ul>
+      </section>
+
+      <section class="section" id="faq">
+        <h2 class="section__title">Частые вопросы</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary class="faq__question">Как оформить заказ?</summary>
+            <p class="faq__answer">Нажмите «Заказать» у товара или откройте страницу «Заявка» и заполните форму — менеджер свяжется с вами.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Где посмотреть избранное?</summary>
+            <p class="faq__answer">Нажмите на сердечко у товара, а затем откройте «Личный кабинет» — все избранные товары собраны на вкладке «Избранное».</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Как быстро вам ответят?</summary>
+            <p class="faq__answer">Напишите в чат поддержки слева внизу — ответим сразу. Заявки обрабатываем в рабочее время.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">Shop<span>Project</span></p>
+        <p class="site-footer__text">&copy; 2026 ShopProject.</p>
+        <p class="site-footer__text">Все права защищены.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Навигация в подвале">
+        <h2 class="site-footer__heading">Разделы</h2>
+        <ul class="site-footer__links">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="category.html">Категории</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="order.html">Оставить заявку</a></li>
+          <li><a href="account.html">Личный кабинет</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__contacts">
+        <h2 class="site-footer__heading">Контакты</h2>
+        <ul class="site-footer__links">
+          <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+          <li><a href="mailto:info@example.com">info@example.com</a></li>
+          <li>г. Москва, учебный проект</li>
+          <li>пн–пт, 9:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="Наверх">&uarr;</a>
+
+  <!-- Виджет чата с поддержкой (слева внизу) -->
+  <div class="chat" id="chat">
+    <button class="chat__toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Открыть чат с поддержкой">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>
+      <span class="chat__dot" hidden></span>
+    </button>
+    <section class="chat__panel" id="chat-panel" aria-label="Чат с поддержкой" hidden>
+      <header class="chat__header">
+        <div class="chat__avatar" aria-hidden="true">S</div>
+        <div class="chat__who">
+          <strong>Поддержка ShopProject</strong>
+          <small>онлайн · отвечаем за минуту</small>
+        </div>
+        <button class="chat__close" id="chat-close" type="button" aria-label="Закрыть чат">&times;</button>
+      </header>
+      <div class="chat__messages" id="chat-messages" aria-live="polite"></div>
+      <div class="chat__chips" id="chat-chips"></div>
+      <form class="chat__form" id="chat-form" autocomplete="off">
+        <input class="chat__input" id="chat-input" type="text" placeholder="Напишите сообщение…" maxlength="300" aria-label="Сообщение" required>
+        <button class="chat__send" type="submit" aria-label="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <div class="order-dialog__header">
+      <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+      <button class="order-dialog__close" type="button" data-close-dialog aria-label="Закрыть окно">&times;</button>
+    </div>
+
+    <form class="order-form order-form--in-dialog" id="order-form" action="#" method="post" novalidate>
+      <input id="selected-product" name="selected-product" type="hidden">
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-name">Имя</label>
+        <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-email">E-mail</label>
+        <input class="order-form__input" id="order-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-phone">Телефон</label>
+        <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
+        <small class="order-form__hint">Формат: +7 (900) 000-00-00</small>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-date">Дата связи</label>
+        <input class="order-form__input" id="order-date" name="date" type="date">
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-topic">Тема заявки</label>
+        <select class="order-form__select" id="order-topic" name="topic" required>
+          <option value="">Выберите тему</option>
+          <option value="product">Заказ товара</option>
+          <option value="consultation">Консультация</option>
+          <option value="delivery">Доставка</option>
+        </select>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label" for="order-comment">Комментарий</label>
+        <textarea class="order-form__textarea" id="order-comment" name="comment" rows="4" placeholder="Укажите дополнительную информацию"></textarea>
+      </div>
+
+      <div class="order-form__field">
+        <label class="order-form__label">
+          <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox" required>
+          Я согласен на обработку данных
+        </label>
+      </div>
+
+      <div class="order-form__actions order-form__actions--sticky">
+        <button class="button button--secondary" type="button" data-close-dialog>Закрыть</button>
+        <button class="button button--primary" type="submit">Отправить заявку</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="success-message" id="success-message" role="status" hidden>Заявка отправлена! Мы свяжемся с вами.</p>
+main
 </body>
 </html>
