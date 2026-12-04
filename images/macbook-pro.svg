@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#1e3a8a"/><stop offset=".45" stop-color="#7c3aed"/><stop offset="1" stop-color="#f472b6"/>
+</linearGradient>
+<radialGradient id="glow1" cx=".25" cy=".2" r=".6"><stop offset="0" stop-color="#60a5fa" stop-opacity=".9"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx=".85" cy=".9" r=".6"><stop offset="0" stop-color="#fb923c" stop-opacity=".85"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
+
+<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4b50"/><stop offset="1" stop-color="#1f2023"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4b50"/><stop offset="1" stop-color="#1f2023"/></linearGradient>
+<radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+
+<ellipse cx="400" cy="440" rx="360" ry="22" fill="url(#shadow)"/>
+<rect x="110" y="30" width="580" height="366" rx="24" fill="url(#lid)"/>
+<rect x="120" y="40" width="560" height="346" rx="16" fill="#050506"/>
+<rect x="128" y="48" width="544" height="330" rx="10" fill="url(#wall)"/>
+<rect x="128" y="48" width="544" height="330" rx="10" fill="url(#glow1)"/>
+<rect x="128" y="48" width="544" height="330" rx="10" fill="url(#glow2)"/>
+<path d="M128 285.6 C 291.2 213.0, 454.4 361.5, 672 252.6 L 672 368 Q 672 378 662 378 L 138 378 Q 128 378 128 368 Z" fill="#ffffff" opacity=".12"/>
+<path d="M358 48 h84 v6 a8 8 0 0 1 -8 8 h-68 a8 8 0 0 1 -8 -8 z" fill="#050506"/>
+<circle cx="400" cy="54" r="2" fill="#1d4ed8" opacity=".8"/>
+<path d="M50 396 h700 a0 0 0 0 1 0 0 v4 q0 22 -24 22 H74 q-24 0 -24 -22 v-4 z" fill="url(#base)"/>
+<path d="M50 396 h700" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.5"/>
+<path d="M335 396 h130 v4 a7 7 0 0 1 -7 7 h-116 a7 7 0 0 1 -7 -7 z" fill="#000" opacity=".22"/>
+<text x="400" y="352" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="15" fill="#fff" opacity=".85" font-weight="600">MacBook Pro</text>
+</svg>

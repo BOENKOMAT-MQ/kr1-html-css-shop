@@ -1,86 +1,792 @@
-// ===== Элементы страницы =====
-const orderDialog = document.getElementById('order-dialog');
-const orderForm = document.getElementById('order-form');
-const successMessage = document.getElementById('success-message');
-const selectedProductInput = document.getElementById('selected-product');
+/* ==========================================================
+   ShopProject — общий скрипт
+   Содержание:
+   1. Хранилище и утилиты
+   2. Тема (светлая / тёмная) с эффектом «наплыва»
+   3. Меню-бургер
+   4. Авторизация и избранное
+   5. Карточки товаров
+   6. Каталог: фильтры и сортировка
+   7. Страница товара
+   8. Личный кабинет
+   9. Заявка и модальное окно
+   10. Эффект: бегущие цифры
+   11. Виджет чата поддержки
+   ========================================================== */
+(() => {
+  'use strict';
 
-let messageTimer;
+  /* ---------- 1. Хранилище и утилиты ---------- */
 
-// Убираем красные рамки ошибок
-function clearErrors() {
-  if (!orderForm) {
-    return;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  const store = {
+    get(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+      } catch (error) {
+        return fallback;
+      }
+    },
+    set(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (error) { /* хранилище недоступно — работаем без него */ }
+    },
+    remove(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (error) { /* ничего */ }
+    }
+  };
+
+  const PRODUCTS = window.PRODUCTS || [];
+  const findProduct = (id) => PRODUCTS.find((product) => product.id === id);
+  const formatPrice = (value) => value.toLocaleString('ru-RU') + ' руб.';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+
+  /* Всплывающее уведомление */
+  let toastEl;
+  let toastTimer;
+  function showToast(text, linkHref, linkText) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = '';
+    const span = document.createElement('span');
+    span.textContent = text;
+    toastEl.appendChild(span);
+    if (linkHref) {
+      const link = document.createElement('a');
+      link.href = linkHref;
+      link.textContent = linkText;
+      toastEl.appendChild(link);
+    }
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3500);
   }
 
-  Array.from(orderForm.elements).forEach((element) => {
-    element.removeAttribute('aria-invalid');
-  });
-}
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
 
-// ===== Модальное окно (есть только на index.html) =====
-if (orderDialog) {
-  // «Заказать»: записываем товар в скрытое поле и открываем окно
-  document.querySelectorAll('.product-card__button').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (selectedProductInput) {
-        selectedProductInput.value = button.dataset.product;
-      }
-      orderDialog.showModal();
-    });
-  });
+  /* ---------- 2. Тема с эффектом «наплыва» ---------- */
 
-  // Закрытие: кнопка «Закрыть», крестик (data-close-dialog) или клик по тёмному фону
-  orderDialog.addEventListener('click', (event) => {
-    const isCloseButton = event.target.closest('[data-close-dialog]');
-    const isBackdrop = event.target === orderDialog;
+  const root = document.documentElement;
+  const themeButton = $('#theme-toggle');
 
-    if (isCloseButton || isBackdrop) {
-      orderDialog.close();
+  function currentTheme() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('shop_theme', theme);
+    } catch (error) { /* ничего */ }
+    if (themeButton) {
+      themeButton.setAttribute('aria-label', theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
     }
-  });
+  }
 
-  // При любом закрытии (в том числе клавишей Esc) очищаем форму
-  orderDialog.addEventListener('close', () => {
-    if (orderForm) {
-      orderForm.reset();
-    }
-    clearErrors();
-  });
-}
+  function toggleTheme(event) {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    const rect = themeButton.getBoundingClientRect();
+    const x = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+    const y = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const keyframes = {
+      clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
+    };
 
-// ===== Обработка формы (index.html и order.html) =====
-if (orderForm) {
-  orderForm.addEventListener('submit', (event) => {
-    // Отменяем настоящую отправку (backend пока не подключён)
-    event.preventDefault();
-
-    clearErrors();
-
-    // Проверяем форму и подсвечиваем ошибочные поля
-    if (!orderForm.checkValidity()) {
-      Array.from(orderForm.elements).forEach((element) => {
-        if (element.willValidate && !element.checkValidity()) {
-          element.setAttribute('aria-invalid', 'true');
-        }
-      });
-
-      orderForm.reportValidity();
+    if (reduceMotion) {
+      applyTheme(next);
       return;
     }
 
-    // Успех: очищаем форму, закрываем окно, показываем уведомление на 4 секунды
-    orderForm.reset();
-
-    if (orderDialog) {
-      orderDialog.close();
+    // Основной способ: View Transitions API — старая картинка остаётся,
+    // новая «наплывает» кругом от кнопки.
+    if (typeof document.startViewTransition === 'function') {
+      const transition = document.startViewTransition(() => applyTheme(next));
+      transition.ready.then(() => {
+        root.animate(keyframes, {
+          duration: 750,
+          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        });
+      }).catch(() => { /* переход пропущен */ });
+      return;
     }
 
-    if (successMessage) {
-      successMessage.hidden = false;
-      clearTimeout(messageTimer);
-      messageTimer = setTimeout(() => {
-        successMessage.hidden = true;
-      }, 4000);
+    // Запасной способ: цветной круг расширяется, потом тема меняется
+    const wave = document.createElement('div');
+    wave.className = 'theme-wave';
+    wave.style.background = next === 'dark' ? '#000000' : '#ffffff';
+    document.body.appendChild(wave);
+    const animation = wave.animate(keyframes, { duration: 650, easing: 'ease-in-out', fill: 'forwards' });
+    animation.onfinish = () => {
+      applyTheme(next);
+      const fade = wave.animate({ opacity: [1, 0] }, { duration: 250, fill: 'forwards' });
+      fade.onfinish = () => wave.remove();
+    };
+  }
+
+  if (themeButton) {
+    applyTheme(currentTheme());
+    themeButton.addEventListener('click', toggleTheme);
+  }
+
+  /* ---------- 3. Меню-бургер ---------- */
+
+  const burger = $('#burger');
+  const nav = $('#site-nav');
+  if (burger && nav) {
+    burger.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  /* ---------- 4. Авторизация и избранное ---------- */
+
+  const Auth = {
+    users: () => store.get('shop_users', []),
+    save: (users) => store.set('shop_users', users),
+    id: () => store.get('shop_session', null),
+    current() {
+      const id = this.id();
+      return this.users().find((user) => user.id === id) || null;
+    },
+    register({ name, email, password }) {
+      const users = this.users();
+      const mail = email.trim().toLowerCase();
+      if (users.some((user) => user.email === mail)) {
+        return { ok: false, error: 'Пользователь с таким e-mail уже зарегистрирован.' };
+      }
+      const user = { id: 'u' + Date.now(), name: name.trim(), email: mail, password, phone: '', city: '' };
+      users.push(user);
+      this.save(users);
+      this.startSession(user.id);
+      return { ok: true, user };
+    },
+    login({ email, password }) {
+      const mail = email.trim().toLowerCase();
+      const user = this.users().find((item) => item.email === mail && item.password === password);
+      if (!user) {
+        return { ok: false, error: 'Неверный e-mail или пароль.' };
+      }
+      this.startSession(user.id);
+      return { ok: true, user };
+    },
+    startSession(id) {
+      Favs.mergeGuestInto(id);
+      store.set('shop_session', id);
+    },
+    logout() {
+      store.remove('shop_session');
+    },
+    update(patch) {
+      const users = this.users();
+      const index = users.findIndex((user) => user.id === this.id());
+      if (index === -1) return;
+      users[index] = { ...users[index], ...patch };
+      this.save(users);
+    }
+  };
+
+  const Favs = {
+    key: (id) => 'shop_favs_' + (id || Auth.id() || 'guest'),
+    list() {
+      return store.get(this.key(), []);
+    },
+    has(productId) {
+      return this.list().includes(productId);
+    },
+    toggle(productId) {
+      const list = this.list();
+      const index = list.indexOf(productId);
+      if (index === -1) {
+        list.push(productId);
+      } else {
+        list.splice(index, 1);
+      }
+      store.set(this.key(), list);
+      return index === -1;
+    },
+    mergeGuestInto(userId) {
+      const guest = store.get('shop_favs_guest', []);
+      if (!guest.length) return;
+      const own = store.get(this.key(userId), []);
+      store.set(this.key(userId), Array.from(new Set([...own, ...guest])));
+      store.remove('shop_favs_guest');
+    }
+  };
+
+  function refreshFavUi() {
+    const list = Favs.list();
+    $$('.fav-btn[data-fav]').forEach((button) => {
+      const active = list.includes(button.dataset.fav);
+      button.setAttribute('aria-pressed', String(active));
+      const label = active ? 'Убрать из избранного' : 'Добавить в избранное';
+      button.setAttribute('aria-label', label);
+      const text = button.querySelector('.fav-btn__text');
+      if (text) text.textContent = active ? 'В избранном' : 'В избранное';
+    });
+    const badge = $('#fav-badge');
+    if (badge) {
+      badge.textContent = String(list.length);
+      badge.hidden = list.length === 0;
+    }
+    const count = $('#cabinet-fav-count');
+    if (count) {
+      count.textContent = String(list.length);
+      count.hidden = list.length === 0;
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.fav-btn[data-fav]');
+    if (!button) return;
+    event.preventDefault();
+    const added = Favs.toggle(button.dataset.fav);
+    refreshFavUi();
+    document.dispatchEvent(new CustomEvent('favs:changed'));
+    if (added) {
+      showToast('Добавлено в избранное.', 'account.html#favorites', 'Открыть');
+    } else {
+      showToast('Удалено из избранного.');
     }
   });
-}
+
+  /* ---------- 5. Карточки товаров (для кабинета и «похожих») ---------- */
+
+  function cardHtml(product, options = {}) {
+    const badgeClass = product.badge && product.badge[1] ? ` product-card__badge--${product.badge[1]}` : '';
+    const badge = product.badge && product.badge[0]
+      ? `<span class="product-card__badge${badgeClass}">${product.badge[0]}</span>` : '';
+    const discountClass = product.old ? ' product-card--discount' : '';
+    const oldPrice = product.old ? `<span class="product-card__old-price">${formatPrice(product.old)}</span>` : '';
+    const link = `product.html?id=${product.id}`;
+    return `
+      <article class="product-card${discountClass}" data-id="${product.id}">
+        <a class="product-card__media product-card__media--${product.media}" href="${link}" tabindex="-1" aria-hidden="true">
+          ${badge}
+          <img class="product-card__image" src="${encodeURI(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy">
+        </a>
+        <button class="fav-btn" type="button" data-fav="${product.id}" aria-pressed="false" aria-label="Добавить в избранное">${HEART_SVG}</button>
+        <div class="product-card__body">
+          <p class="product-card__category">${product.catName}</p>
+          <h3 class="product-card__title"><a href="${link}">${escapeHtml(product.name)}</a></h3>
+          <p class="product-card__description">${escapeHtml(product.short)}</p>
+          <p class="product-card__price">${formatPrice(product.price)}${oldPrice}</p>
+          <div class="product-card__actions">
+            <a class="button button--primary button--small" href="${link}">Подробнее</a>
+            ${options.removable ? '' : `<a class="button button--secondary button--small" href="order.html?product=${product.id}">Заказать</a>`}
+          </div>
+        </div>
+      </article>`;
+  }
+
+  /* ---------- 6. Каталог: фильтры и сортировка ---------- */
+
+  const catalogGrid = $('#catalog-grid');
+  if (catalogGrid) {
+    const form = $('#filters-form');
+    const countEl = $('#catalog-count');
+    const emptyEl = $('#catalog-empty');
+    const sortSelect = $('#catalog-sort');
+    const cards = $$('.product-card', catalogGrid);
+
+    const params = new URLSearchParams(location.search);
+    const startCat = params.get('cat');
+    if (startCat) {
+      const box = $(`input[name="category"][value="${startCat}"]`, form);
+      if (box) box.checked = true;
+    }
+
+    const applyFilters = () => {
+      const checked = $$('input[name="category"]:checked', form).map((input) => input.value);
+      const from = parseInt($('#price-from').value, 10);
+      const to = parseInt($('#price-to').value, 10);
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const price = Number(card.dataset.price);
+        const matchCat = !checked.length || checked.includes(card.dataset.cat);
+        const matchFrom = Number.isNaN(from) || price >= from;
+        const matchTo = Number.isNaN(to) || price <= to;
+        const show = matchCat && matchFrom && matchTo;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      const order = sortSelect ? sortSelect.value : 'default';
+      cards.forEach((card, index) => {
+        let position = index;
+        if (order === 'asc') position = Number(card.dataset.price);
+        if (order === 'desc') position = -Number(card.dataset.price);
+        card.style.order = String(position);
+      });
+
+      countEl.textContent = `Найдено: ${visible}`;
+      emptyEl.hidden = visible !== 0;
+    };
+
+    form.addEventListener('input', applyFilters);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      applyFilters();
+    });
+    form.addEventListener('reset', () => setTimeout(applyFilters, 0));
+    if (sortSelect) sortSelect.addEventListener('change', applyFilters);
+    applyFilters();
+  }
+
+  /* ---------- 7. Страница товара ---------- */
+
+  const productPage = $('#product-page');
+  if (productPage) {
+    const params = new URLSearchParams(location.search);
+    const product = findProduct(params.get('id')) || findProduct('iphone-18-duo');
+
+    if (product) {
+      document.title = `${product.name} — ShopProject`;
+      $('#pp-category').textContent = product.catName;
+      $('#pp-title').textContent = product.name;
+      $('#pp-breadcrumb').textContent = product.name;
+      $('#pp-price').innerHTML = formatPrice(product.price) +
+        (product.old ? ` <span class="product-card__old-price">${formatPrice(product.old)}</span>` : '');
+      $('#pp-desc').textContent = product.desc;
+
+      const media = $('#pp-media');
+      media.className = `product-page__media product-page__media--${product.media}`;
+      const image = $('#pp-image');
+      image.src = product.img;
+      image.alt = product.name;
+
+      $('#pp-order').href = `order.html?product=${product.id}`;
+      const favButton = $('#pp-fav');
+      favButton.dataset.fav = product.id;
+
+      $('#pp-facts').innerHTML = product.specs.slice(0, 3)
+        .map((spec) => `<li><strong>${escapeHtml(spec[0])}:</strong> ${escapeHtml(spec[1])}</li>`).join('');
+      $('#pp-specs').innerHTML = product.specs
+        .map((spec) => `<tr><td class="product-table__cell">${escapeHtml(spec[0])}</td><td class="product-table__cell">${escapeHtml(spec[1])}</td></tr>`)
+        .join('');
+
+      const related = $('#related-grid');
+      if (related) {
+        related.innerHTML = PRODUCTS.filter((item) => item.id !== product.id)
+          .sort((a, b) => (a.cat === product.cat ? -1 : 0) - (b.cat === product.cat ? -1 : 0))
+          .slice(0, 3).map((item) => cardHtml(item)).join('');
+      }
+    }
+  }
+
+  /* ---------- 8. Личный кабинет ---------- */
+
+  const accountRoot = $('#account-root');
+  if (accountRoot) {
+    const authView = $('#auth-view');
+    const cabinetView = $('#cabinet-view');
+    const loginForm = $('#login-form');
+    const registerForm = $('#register-form');
+    const authTabs = $$('[data-auth-tab]');
+    const authError = $('#auth-error');
+
+    const setAuthTab = (name) => {
+      authTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.authTab === name)));
+      loginForm.hidden = name !== 'login';
+      registerForm.hidden = name !== 'register';
+      authError.hidden = true;
+    };
+    authTabs.forEach((tab) => tab.addEventListener('click', () => setAuthTab(tab.dataset.authTab)));
+
+    const showAuthError = (text) => {
+      authError.textContent = text;
+      authError.hidden = false;
+    };
+
+    loginForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(loginForm);
+      const result = Auth.login({ email: data.get('email'), password: data.get('password') });
+      if (!result.ok) return showAuthError(result.error);
+      renderAccount();
+    });
+
+    registerForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(registerForm);
+      if (String(data.get('password')).length < 6) {
+        return showAuthError('Пароль должен быть не короче 6 символов.');
+      }
+      const result = Auth.register({ name: data.get('name'), email: data.get('email'), password: data.get('password') });
+      if (!result.ok) return showAuthError(result.error);
+      renderAccount();
+    });
+
+    const tabButtons = $$('[data-cabinet-tab]');
+    const panels = $$('[data-cabinet-panel]');
+
+    const showTab = (name) => {
+      const valid = panels.some((panel) => panel.dataset.cabinetPanel === name) ? name : 'profile';
+      tabButtons.forEach((button) => {
+        if (button.dataset.cabinetTab === valid) {
+          button.setAttribute('aria-current', 'page');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.cabinetPanel !== valid; });
+      history.replaceState(null, '', '#' + valid);
+    };
+    tabButtons.forEach((button) => button.addEventListener('click', () => showTab(button.dataset.cabinetTab)));
+
+    const renderFavorites = () => {
+      const grid = $('#fav-grid');
+      const empty = $('#fav-empty');
+      const items = Favs.list().map(findProduct).filter(Boolean);
+      grid.innerHTML = items.map((item) => cardHtml(item)).join('');
+      grid.hidden = items.length === 0;
+      empty.hidden = items.length !== 0;
+      refreshFavUi();
+    };
+
+    const renderOrders = () => {
+      const user = Auth.current();
+      const list = $('#orders-list');
+      const empty = $('#orders-empty');
+      const orders = store.get('shop_orders', [])
+        .filter((order) => order.userId === user.id || order.email === user.email)
+        .reverse();
+      list.innerHTML = orders.map((order) => `
+        <li class="orders-list__item">
+          <div class="orders-list__head"><span>${escapeHtml(order.product || 'Консультация')}</span><span>${escapeHtml(order.date)}</span></div>
+          <p class="orders-list__meta">Тема: ${escapeHtml(order.topic || '—')} · Телефон: ${escapeHtml(order.phone)}</p>
+          ${order.comment ? `<p class="orders-list__meta">Комментарий: ${escapeHtml(order.comment)}</p>` : ''}
+        </li>`).join('');
+      list.hidden = orders.length === 0;
+      empty.hidden = orders.length !== 0;
+    };
+
+    function renderAccount() {
+      const user = Auth.current();
+      const accountLink = $('.account-link');
+      if (!user) {
+        authView.hidden = false;
+        cabinetView.hidden = true;
+        setAuthTab('login');
+        refreshFavUi();
+        return;
+      }
+      authView.hidden = true;
+      cabinetView.hidden = false;
+      $('#cabinet-avatar').textContent = (user.name || '?').charAt(0).toUpperCase();
+      $('#cabinet-name').textContent = user.name;
+      $('#cabinet-email').textContent = user.email;
+      const profile = $('#profile-form');
+      profile.elements.name.value = user.name;
+      profile.elements.email.value = user.email;
+      profile.elements.phone.value = user.phone || '';
+      profile.elements.city.value = user.city || '';
+      if (accountLink) accountLink.setAttribute('aria-label', 'Личный кабинет: ' + user.name);
+      renderFavorites();
+      renderOrders();
+      showTab(location.hash.replace('#', '') || 'profile');
+    }
+
+    $('#profile-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = form.elements.name.value.trim();
+      if (name.length < 2) {
+        form.elements.name.setAttribute('aria-invalid', 'true');
+        return;
+      }
+      form.elements.name.removeAttribute('aria-invalid');
+      Auth.update({ name, phone: form.elements.phone.value.trim(), city: form.elements.city.value.trim() });
+      $('#cabinet-name').textContent = name;
+      $('#cabinet-avatar').textContent = name.charAt(0).toUpperCase();
+      showToast('Профиль сохранён.');
+    });
+
+    $('#logout-btn').addEventListener('click', () => {
+      Auth.logout();
+      history.replaceState(null, '', location.pathname);
+      renderAccount();
+      showToast('Вы вышли из аккаунта.');
+    });
+
+    document.addEventListener('favs:changed', () => {
+      if (Auth.current()) renderFavorites();
+    });
+    window.addEventListener('hashchange', () => {
+      if (Auth.current()) showTab(location.hash.replace('#', '') || 'profile');
+    });
+
+    renderAccount();
+  }
+
+  refreshFavUi();
+
+  /* ---------- 9. Заявка и модальное окно ---------- */
+
+  const orderDialog = $('#order-dialog');
+  const orderForm = $('#order-form');
+  const successMessage = $('#success-message');
+  const selectedProductInput = $('#selected-product');
+  let messageTimer;
+
+  function clearErrors() {
+    if (!orderForm) return;
+    Array.from(orderForm.elements).forEach((element) => element.removeAttribute('aria-invalid'));
+  }
+
+  if (orderDialog) {
+    $$('.product-card__button, [data-order-product]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (selectedProductInput) selectedProductInput.value = button.dataset.product || button.dataset.orderProduct;
+        orderDialog.showModal();
+      });
+    });
+
+    orderDialog.addEventListener('click', (event) => {
+      const isCloseButton = event.target.closest('[data-close-dialog]');
+      const isBackdrop = event.target === orderDialog;
+      if (isCloseButton || isBackdrop) orderDialog.close();
+    });
+
+    orderDialog.addEventListener('close', () => {
+      if (orderForm) orderForm.reset();
+      clearErrors();
+    });
+  }
+
+  // На странице заявки: выбираем товар из адреса ?product=
+  const productSelect = $('#order-product');
+  if (productSelect) {
+    const wanted = new URLSearchParams(location.search).get('product');
+    if (wanted && $(`option[value="${wanted}"]`, productSelect)) productSelect.value = wanted;
+    const user = Auth.current();
+    if (user && orderForm) {
+      orderForm.elements.name.value = user.name;
+      orderForm.elements.email.value = user.email;
+      if (user.phone && orderForm.elements.phone) orderForm.elements.phone.value = user.phone;
+    }
+  }
+
+  if (orderForm) {
+    orderForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      if (!orderForm.checkValidity()) {
+        Array.from(orderForm.elements).forEach((element) => {
+          if (element.willValidate && !element.checkValidity()) element.setAttribute('aria-invalid', 'true');
+        });
+        orderForm.reportValidity();
+        return;
+      }
+
+      // Сохраняем заявку: она появится в личном кабинете
+      const data = new FormData(orderForm);
+      const topicSelect = orderForm.elements.topic;
+      const productName = productSelect
+        ? productSelect.options[productSelect.selectedIndex].text
+        : (data.get('selected-product') || '');
+      const orders = store.get('shop_orders', []);
+      orders.push({
+        id: 'o' + Date.now(),
+        userId: Auth.id(),
+        date: new Date().toLocaleDateString('ru-RU'),
+        product: productName,
+        name: data.get('name'),
+        email: String(data.get('email')).trim().toLowerCase(),
+        phone: data.get('phone'),
+        topic: topicSelect && topicSelect.selectedIndex > 0 ? topicSelect.options[topicSelect.selectedIndex].text : '',
+        comment: data.get('comment') || ''
+      });
+      store.set('shop_orders', orders);
+
+      orderForm.reset();
+      if (orderDialog) orderDialog.close();
+
+      if (successMessage) {
+        successMessage.hidden = false;
+        clearTimeout(messageTimer);
+        messageTimer = setTimeout(() => { successMessage.hidden = true; }, 4000);
+      }
+    });
+  }
+
+  /* ---------- 10. Эффект: бегущие цифры ---------- */
+
+  function runCounter(element) {
+    const target = Number(element.dataset.count);
+    const suffix = element.dataset.suffix || '';
+    const duration = 2000;
+
+    if (reduceMotion) {
+      element.textContent = target.toLocaleString('ru-RU') + suffix;
+      return;
+    }
+
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = Math.round(target * eased).toLocaleString('ru-RU') + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const counters = $$('[data-count]');
+  if (counters.length) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            runCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      counters.forEach((counter) => observer.observe(counter));
+    } else {
+      counters.forEach(runCounter);
+    }
+  }
+
+  /* ---------- 11. Виджет чата поддержки ---------- */
+
+  const chat = $('#chat');
+  if (chat) {
+    const toggle = $('#chat-toggle');
+    const panel = $('#chat-panel');
+    const messages = $('#chat-messages');
+    const chips = $('#chat-chips');
+    const form = $('#chat-form');
+    const input = $('#chat-input');
+    const dot = $('.chat__dot', chat);
+
+    const BOT_LINK_ORDER = { href: 'order.html', text: 'Оставить заявку' };
+    const FAQ = [
+      { keys: ['привет', 'здравств', 'добрый', 'hello'], text: 'Здравствуйте! Рад помочь. Спросите про доставку, гарантию, оплату или trade-in.' },
+      { keys: ['достав', 'курьер', 'привез'], text: 'Доставляем по Москве от 1 дня, по России — 2–5 дней. При заказе от 50 000 руб. доставка бесплатная.' },
+      { keys: ['гарант', 'брак', 'ремонт'], text: 'На всю технику действует гарантия 12 месяцев. Если что-то пойдёт не так — заменим или отремонтируем.' },
+      { keys: ['оплат', 'карт', 'рассроч', 'кредит'], text: 'Принимаем карты, СБП и наличные при получении. Есть рассрочка до 12 месяцев.' },
+      { keys: ['trade', 'трейд', 'обмен', 'старый'], text: 'Принимаем старую технику в зачёт новой. Назовите модель — подскажем примерную стоимость.' },
+      { keys: ['цен', 'стоит', 'сколько'], text: 'Все цены есть в каталоге. Подскажите, какая модель интересует, — уточню наличие.', link: { href: 'catalog.html', text: 'Открыть каталог' } },
+      { keys: ['оператор', 'человек', 'менеджер', 'позвон'], text: 'Оставьте заявку — менеджер свяжется с вами в рабочее время (пн–пт, 9:00–18:00).', link: BOT_LINK_ORDER },
+      { keys: ['спасибо', 'благодар'], text: 'Всегда пожалуйста! Если появятся вопросы — пишите.' }
+    ];
+    const FALLBACK = 'Не совсем понял вопрос. Выберите тему ниже или оставьте заявку — менеджер ответит лично.';
+    const GREETING = 'Здравствуйте! Я помощник ShopProject. Чем могу помочь?';
+    const CHIPS = ['Доставка', 'Гарантия', 'Оплата', 'Trade-in', 'Позвать оператора'];
+
+    let history = store.get('shop_chat', []);
+
+    const append = (from, text, link, save = true) => {
+      const bubble = document.createElement('div');
+      bubble.className = `chat__msg chat__msg--${from}`;
+      bubble.appendChild(document.createTextNode(text));
+      if (link) {
+        bubble.appendChild(document.createElement('br'));
+        const a = document.createElement('a');
+        a.href = link.href;
+        a.textContent = link.text;
+        bubble.appendChild(a);
+      }
+      messages.appendChild(bubble);
+      messages.scrollTop = messages.scrollHeight;
+      if (save) {
+        history.push({ from, text, link: link || null });
+        store.set('shop_chat', history.slice(-60));
+      }
+    };
+
+    const answer = (question) => {
+      const lower = question.toLowerCase();
+      return FAQ.find((item) => item.keys.some((key) => lower.includes(key)))
+        || { text: FALLBACK, link: BOT_LINK_ORDER };
+    };
+
+    const reply = (question) => {
+      const typing = document.createElement('div');
+      typing.className = 'chat__typing';
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      messages.appendChild(typing);
+      messages.scrollTop = messages.scrollHeight;
+      setTimeout(() => {
+        typing.remove();
+        const found = answer(question);
+        append('bot', found.text, found.link);
+      }, reduceMotion ? 0 : 900);
+    };
+
+    const send = (text) => {
+      const clean = text.trim();
+      if (!clean) return;
+      append('user', clean);
+      reply(clean);
+    };
+
+    CHIPS.forEach((label) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chat__chip';
+      chip.textContent = label;
+      chip.addEventListener('click', () => send(label));
+      chips.appendChild(chip);
+    });
+
+    if (!history.length) {
+      history = [];
+      setTimeout(() => { if (dot && panel.hidden) dot.hidden = false; }, 4000);
+    }
+    history.forEach((item) => append(item.from, item.text, item.link, false));
+
+    let closeTimer;
+    const openChat = () => {
+      clearTimeout(closeTimer);
+      panel.hidden = false;
+      requestAnimationFrame(() => panel.classList.add('is-open'));
+      toggle.setAttribute('aria-expanded', 'true');
+      if (dot) dot.hidden = true;
+      if (!history.length) append('bot', GREETING);
+      setTimeout(() => input.focus(), 250);
+    };
+    const closeChat = () => {
+      panel.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      closeTimer = setTimeout(() => { panel.hidden = true; }, 250);
+      toggle.focus();
+    };
+
+    toggle.addEventListener('click', () => (panel.hidden ? openChat() : closeChat()));
+    $('#chat-close').addEventListener('click', closeChat);
+    panel.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeChat();
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      send(input.value);
+      input.value = '';
+    });
+    $$('[data-open-chat]').forEach((button) => button.addEventListener('click', () => {
+      if (panel.hidden) openChat();
+    }));
+  }
+})();
