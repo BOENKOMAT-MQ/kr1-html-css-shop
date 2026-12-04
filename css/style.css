@@ -682,6 +682,11 @@ summary:focus-visible {
   color: var(--color-muted);
 }
 
+/* Атрибут hidden должен скрывать элемент, даже если у класса задан display (flex/grid) */
+[hidden] {
+  display: none !important;
+}
+
 /* ===============================
    8. Сетка товаров и карточка
    =============================== */
