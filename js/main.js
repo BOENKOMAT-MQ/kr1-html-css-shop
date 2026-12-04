@@ -44,7 +44,7 @@
 
   const PRODUCTS = window.PRODUCTS || [];
   const findProduct = (id) => PRODUCTS.find((product) => product.id === id);
-  const formatPrice = (value) => value.toLocaleString('ru-RU') + ' руб.';
+  /* formatPrice, pictureHtml и др. приходят из js/data.js (подключён перед main.js) */
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
@@ -151,10 +151,20 @@
   const burger = $('#burger');
   const nav = $('#site-nav');
   if (burger && nav) {
-    burger.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
+    const setMenu = (open) => {
+      nav.classList.toggle('is-open', open);
       burger.setAttribute('aria-expanded', String(open));
+    };
+    burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+    /* закрываем меню: по ссылке, по Esc, по нажатию вне меню, при переходе на широкий экран */
+    nav.addEventListener('click', (event) => { if (event.target.closest('a')) { setMenu(false); } });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); }
     });
+    document.addEventListener('click', (event) => {
+      if (nav.classList.contains('is-open') && !nav.contains(event.target) && !burger.contains(event.target)) { setMenu(false); }
+    });
+    window.matchMedia('(min-width: 801px)').addEventListener('change', (event) => { if (event.matches) { setMenu(false); } });
   }
 
   /* ---------- 4. Авторизация и избранное ---------- */
@@ -281,7 +291,7 @@
       <article class="product-card${discountClass}" data-id="${product.id}">
         <a class="product-card__media product-card__media--${product.media}" href="${link}" tabindex="-1" aria-hidden="true">
           ${badge}
-          <img class="product-card__image" src="${encodeURI(product.img)}" alt="${escapeHtml(product.name)}" loading="lazy">
+          ${pictureHtml(product.img, product.name, { className: 'product-card__image', sizes: '(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 380px' })}
         </a>
         <button class="fav-btn" type="button" data-fav="${product.id}" aria-pressed="false" aria-label="Добавить в избранное">${HEART_SVG}</button>
         <div class="product-card__body">
@@ -360,7 +370,6 @@
     const product = findProduct(params.get('id')) || findProduct('iphone-18-duo');
 
     if (product) {
-      document.title = `${product.name} — ShopProject`;
       $('#pp-category').textContent = product.catName;
       $('#pp-title').textContent = product.name;
       $('#pp-breadcrumb').textContent = product.name;
@@ -370,9 +379,55 @@
 
       const media = $('#pp-media');
       media.className = `product-page__media product-page__media--${product.media}`;
-      const image = $('#pp-image');
-      image.src = product.img;
-      image.alt = product.name;
+      const oldPicture = $('#pp-image').closest('picture') || $('#pp-image');
+      oldPicture.outerHTML = pictureHtml(product.img, product.name, {
+        className: 'product-page__image',
+        id: 'pp-image',
+        eager: true,
+        sizes: '(max-width: 1000px) 92vw, 600px'
+      });
+
+      /* СЕО: заголовок, описание, canonical, Open Graph и разметка Product для выбранного товара */
+      const pageUrl = new URL('product.html?id=' + product.id, document.baseURI.split('?')[0]).href;
+      const imageUrl = new URL(product.img, document.baseURI).href;
+      const seoDescription = (product.desc.length > 150 ? product.desc.slice(0, 147) + '…' : product.desc) +
+        ' Цена: ' + formatPrice(product.price);
+      const setMeta = (selector, value) => {
+        const element = $(selector);
+        if (element) { element.setAttribute('content', value); }
+      };
+      document.title = `${product.name} — купить, цена ${formatPrice(product.price)} | ShopProject`;
+      setMeta('meta[name="description"]', seoDescription);
+      setMeta('meta[property="og:title"]', document.title);
+      setMeta('meta[property="og:description"]', seoDescription);
+      setMeta('meta[property="og:url"]', pageUrl);
+      setMeta('meta[property="og:image"]', imageUrl);
+      setMeta('meta[name="twitter:title"]', document.title);
+      setMeta('meta[name="twitter:description"]', seoDescription);
+      setMeta('meta[name="twitter:image"]', imageUrl);
+      const canonical = $('link[rel="canonical"]');
+      if (canonical) { canonical.href = pageUrl; }
+      const ld = $('#product-jsonld');
+      if (ld) {
+        const availability = product.specs.find((spec) => spec[0] === 'Наличие');
+        ld.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: product.name,
+          description: product.desc,
+          image: imageUrl,
+          category: product.catName,
+          url: pageUrl,
+          offers: {
+            '@type': 'Offer',
+            price: product.price,
+            priceCurrency: 'RUB',
+            url: pageUrl,
+            availability: availability && availability[1] === 'В наличии'
+              ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder'
+          }
+        });
+      }
 
       $('#pp-order').href = `order.html?product=${product.id}`;
       const favButton = $('#pp-fav');
@@ -405,7 +460,7 @@
     const authError = $('#auth-error');
 
     const setAuthTab = (name) => {
-      authTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.authTab === name)));
+      authTabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.authTab === name)));
       loginForm.hidden = name !== 'login';
       registerForm.hidden = name !== 'register';
       authError.hidden = true;

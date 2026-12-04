@@ -9,8 +9,13 @@
   --color-card: #ffffff;
   --color-text: #1d1d1f;
   --color-muted: #6e6e73;
-  --color-primary: #0071e3;
-  --color-primary-dark: #0062c3;
+  --color-primary: #0066cc;
+  --color-primary-dark: #0052a3;
+  /* Заливки под белый текст (контраст не ниже 4.5:1 в обеих темах) */
+  --color-fill: #0071e3;
+  --color-fill-dark: #0062c3;
+  --color-danger-fill: #d70015;
+  --color-success-fill: #137a29;
   --color-border: #d2d2d7;
   --color-surface: #f5f5f7;
   --color-surface-accent: #eaf3ff;
@@ -75,6 +80,7 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
@@ -165,12 +171,12 @@ summary:focus-visible {
 
 .button--primary {
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-fill);
 }
 
 .button--primary:hover {
   color: var(--color-white);
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-fill-dark);
 }
 
 .button--secondary {
@@ -181,7 +187,7 @@ summary:focus-visible {
 
 .button--secondary:hover {
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-fill);
 }
 
 .button--light {
@@ -214,9 +220,11 @@ summary:focus-visible {
    =============================== */
 
 .site-header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 50;
+  padding-top: env(safe-area-inset-top, 0);
   background-color: var(--color-header);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
@@ -277,12 +285,12 @@ summary:focus-visible {
 
 .site-nav__link--active {
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-fill);
 }
 
 .site-nav__link--active:hover {
   color: var(--color-white);
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-fill-dark);
 }
 
 .site-header__actions {
@@ -343,7 +351,7 @@ summary:focus-visible {
   line-height: 18px;
   text-align: center;
   color: var(--color-white);
-  background-color: var(--color-danger);
+  background-color: var(--color-danger-fill);
   border-radius: var(--radius-pill);
 }
 
@@ -544,6 +552,14 @@ summary:focus-visible {
   background-color: #1c1c1e;
 }
 
+.tile--dark .link-arrow {
+  color: #2997ff;
+}
+
+.tile--dark .link-arrow:hover {
+  color: #6cb8ff;
+}
+
 /* Цифры с анимацией счёта */
 .stats {
   display: grid;
@@ -739,16 +755,16 @@ summary:focus-visible {
   font-size: 12px;
   font-weight: 700;
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-fill);
   border-radius: var(--radius-pill);
 }
 
 .product-card__badge--discount {
-  background-color: var(--color-danger);
+  background-color: var(--color-danger-fill);
 }
 
 .product-card__badge--new {
-  background-color: var(--color-success);
+  background-color: var(--color-success-fill);
 }
 
 .product-card__body {
@@ -1062,11 +1078,23 @@ summary:focus-visible {
   gap: var(--space-sm);
 }
 
+/* Таблица на узких экранах прокручивается внутри своей обёртки, а не растягивает страницу */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .product-table {
   width: 100%;
+  min-width: 320px;
   border-collapse: collapse;
-  overflow: hidden;
-  border-radius: var(--radius-md);
 }
 
 .product-table__caption {
@@ -1109,8 +1137,12 @@ summary:focus-visible {
 }
 
 .review__rating {
-  color: #ff9f0a;
+  color: #9a5200;
   letter-spacing: 2px;
+}
+
+[data-theme="dark"] .review__rating {
+  color: #ff9f0a;
 }
 
 .review__date {
@@ -1428,7 +1460,7 @@ summary:focus-visible {
   cursor: pointer;
 }
 
-.segmented__btn[aria-selected="true"] {
+.segmented__btn[aria-pressed="true"] {
   background-color: var(--color-card);
   box-shadow: 0 2px 8px var(--color-shadow);
 }
@@ -1513,7 +1545,7 @@ summary:focus-visible {
 
 .cabinet__tab[aria-current="page"] {
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-fill);
 }
 
 .cabinet__count {
@@ -1523,7 +1555,7 @@ summary:focus-visible {
   line-height: 24px;
   text-align: center;
   color: var(--color-white);
-  background-color: var(--color-danger);
+  background-color: var(--color-danger-fill);
   border-radius: var(--radius-pill);
 }
 
@@ -1624,7 +1656,7 @@ summary:focus-visible {
 }
 
 .site-footer__contacts {
-  text-align: center;
+  text-align: right;
 }
 
 .site-footer__heading {
@@ -1655,7 +1687,24 @@ summary:focus-visible {
 }
 
 .site-footer__nav {
-  text-align: right;
+  text-align: center;
+}
+
+.section__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  margin: var(--space-lg) 0 0;
+}
+
+.about-list {
+  max-width: 760px;
+  margin: 0 0 var(--space-lg);
+  padding-left: var(--space-lg);
+}
+
+.about-list li {
+  margin-bottom: var(--space-sm);
 }
 
 .site-footer__text {
@@ -1675,7 +1724,7 @@ summary:focus-visible {
   height: 48px;
   font-size: 22px;
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-fill);
   border-radius: 50%;
   box-shadow: 0 8px 24px var(--color-shadow);
   transition: transform 0.2s ease, background-color 0.2s ease;
@@ -1685,7 +1734,7 @@ summary:focus-visible {
   color: var(--color-white);
   text-decoration: none;
   transform: translateY(-3px);
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-fill-dark);
 }
 
 .toast {
@@ -1875,7 +1924,7 @@ summary:focus-visible {
 .chat__msg--user {
   align-self: flex-end;
   color: #fff;
-  background-color: var(--color-primary);
+  background-color: var(--color-fill);
   border-bottom-right-radius: 6px;
 }
 
@@ -1930,7 +1979,7 @@ summary:focus-visible {
 
 .chat__chip:hover {
   color: #fff;
-  background-color: var(--color-primary);
+  background-color: var(--color-fill);
   border-color: var(--color-primary);
 }
 
@@ -1967,7 +2016,7 @@ summary:focus-visible {
   height: 42px;
   padding: 0;
   color: #fff;
-  background-color: var(--color-primary);
+  background-color: var(--color-fill);
   border: none;
   border-radius: 50%;
   cursor: pointer;
@@ -2091,7 +2140,7 @@ summary:focus-visible {
 
   .site-nav {
     position: absolute;
-    top: var(--header-height);
+    top: 100%;
     right: 0;
     left: 0;
     display: none;
@@ -2125,12 +2174,36 @@ summary:focus-visible {
   }
 
   .site-footer__brand,
-  .site-footer__nav {
+  .site-footer__nav,
+  .site-footer__contacts {
     text-align: center;
   }
 }
 
 @media (max-width: 600px) {
+  /* Адаптивные формы: 16px в полях (iOS не приближает страницу), крупные зоны нажатия */
+  .order-form__input,
+  .order-form__select,
+  .order-form__textarea,
+  .filters-form__input,
+  .chat__input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .order-form {
+    max-width: 100%;
+  }
+
+  .product-table__caption {
+    font-size: 20px;
+  }
+
+  .product-table__head,
+  .product-table__cell {
+    padding: 10px var(--space-sm);
+  }
+
   .page {
     padding: var(--space-md) var(--space-md) var(--space-xl);
   }

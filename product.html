@@ -2,9 +2,26 @@
 <html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Карточка товара: описание, характеристики и цена.">
-  <title>iPhone 18 Duo — ShopProject</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>iPhone 18 Duo — купить | ShopProject</title>
+  <meta name="description" content="Карточка товара ShopProject: описание, цена, характеристики и наличие. Оставьте заявку онлайн.">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="Назаренко Максим">
+  <meta name="theme-color" content="#0071e3">
+  <link rel="canonical" href="https://boenkomat-mq.github.io/kr4-js-shop/product.html">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="ShopProject">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="iPhone 18 Duo — купить | ShopProject">
+  <meta property="og:description" content="Карточка товара ShopProject: описание, цена, характеристики и наличие. Оставьте заявку онлайн.">
+  <meta property="og:url" content="https://boenkomat-mq.github.io/kr4-js-shop/product.html">
+  <meta property="og:image" content="https://boenkomat-mq.github.io/kr4-js-shop/images/phone1-800.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="iPhone 18 Duo — купить | ShopProject">
+  <meta name="twitter:description" content="Карточка товара ShopProject: описание, цена, характеристики и наличие. Оставьте заявку онлайн.">
+  <meta name="twitter:image" content="https://boenkomat-mq.github.io/kr4-js-shop/images/phone1-800.jpg">
+  <script type="application/ld+json" id="product-jsonld"></script>
   <script>
     /* Ставим тему до отрисовки страницы, чтобы не было вспышки */
     try {
@@ -15,6 +32,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/products.js" defer></script>
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -25,9 +43,8 @@
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="category.html">Категории</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
@@ -52,13 +69,13 @@
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
-      <span class="breadcrumbs__current" id="pp-breadcrumb">iPhone 18 Duo</span>
+      <span class="breadcrumbs__current" aria-current="page" id="pp-breadcrumb">iPhone 18 Duo</span>
     </nav>
 
     <article class="product-page" id="product-page">
       <div class="product-page__gallery">
         <div class="product-page__media product-page__media--photo" id="pp-media">
-          <img class="product-page__image" id="pp-image" src="images/image%203.jpg" alt="iPhone 18 Duo">
+          <picture><source type="image/webp" srcset="images/iphone-18-duo-480.webp 480w, images/iphone-18-duo-800.webp 800w" sizes="(max-width: 1000px) 92vw, 600px"><img class="product-page__image" id="pp-image" src="images/iphone-18-duo-800.jpg" srcset="images/iphone-18-duo-480.jpg 480w, images/iphone-18-duo-800.jpg 800w" sizes="(max-width: 1000px) 92vw, 600px" width="2000" height="1500" alt="iPhone 18 Duo" loading="lazy" decoding="async"></picture>
         </div>
       </div>
 
@@ -77,10 +94,11 @@
     </article>
 
     <section class="section">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="specs-caption">
       <table class="product-table">
-        <caption class="product-table__caption">Характеристики товара</caption>
+        <caption class="product-table__caption" id="specs-caption">Характеристики товара</caption>
         <thead>
-          <tr><th class="product-table__head">Параметр</th><th class="product-table__head">Значение</th></tr>
+          <tr><th class="product-table__head" scope="col">Параметр</th><th class="product-table__head" scope="col">Значение</th></tr>
         </thead>
         <tbody id="pp-specs">
             <tr><td class="product-table__cell">Артикул</td><td class="product-table__cell">PR-001</td></tr>
@@ -92,6 +110,7 @@
             <tr><td class="product-table__cell">Доставка</td><td class="product-table__cell">По адресу покупателя</td></tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <section class="section">
@@ -147,6 +166,17 @@
         <p class="site-footer__text">Все права защищены.</p>
       </div>
 
+      <nav class="site-footer__nav" aria-label="Навигация в подвале">
+        <h2 class="site-footer__heading">Разделы</h2>
+        <ul class="site-footer__links">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="category.html">Категории</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="order.html">Оставить заявку</a></li>
+          <li><a href="account.html">Личный кабинет</a></li>
+        </ul>
+      </nav>
+
       <div class="site-footer__contacts">
         <h2 class="site-footer__heading">Контакты</h2>
         <ul class="site-footer__links">
@@ -156,16 +186,6 @@
           <li>пн–пт, 9:00–18:00</li>
         </ul>
       </div>
-
-      <nav class="site-footer__nav" aria-label="Навигация в подвале">
-        <h2 class="site-footer__heading">Разделы</h2>
-        <ul class="site-footer__links">
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="category.html">Категории</a></li>
-          <li><a href="account.html">Личный кабинет</a></li>
-          <li><a href="order.html">Оставить заявку</a></li>
-        </ul>
-      </nav>
     </div>
   </footer>
 

@@ -2,9 +2,25 @@
 <html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Личный кабинет: профиль, избранное и заявки.">
-  <title>Личный кабинет — ShopProject</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Личный кабинет | ShopProject</title>
+  <meta name="description" content="Личный кабинет ShopProject: профиль, избранные товары и список заявок.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="author" content="Назаренко Максим">
+  <meta name="theme-color" content="#0071e3">
+  <link rel="canonical" href="https://boenkomat-mq.github.io/kr4-js-shop/account.html">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShopProject">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Личный кабинет | ShopProject">
+  <meta property="og:description" content="Личный кабинет ShopProject: профиль, избранные товары и список заявок.">
+  <meta property="og:url" content="https://boenkomat-mq.github.io/kr4-js-shop/account.html">
+  <meta property="og:image" content="https://boenkomat-mq.github.io/kr4-js-shop/images/phone1-800.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Личный кабинет | ShopProject">
+  <meta name="twitter:description" content="Личный кабинет ShopProject: профиль, избранные товары и список заявок.">
+  <meta name="twitter:image" content="https://boenkomat-mq.github.io/kr4-js-shop/images/phone1-800.jpg">
   <script>
     /* Ставим тему до отрисовки страницы, чтобы не было вспышки */
     try {
@@ -15,6 +31,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/products.js" defer></script>
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -26,8 +43,7 @@
         <ul class="site-nav__list">
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="category.html">Категории</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
@@ -51,7 +67,7 @@
   <main class="page">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Личный кабинет</span>
+      <span class="breadcrumbs__current" aria-current="page">Личный кабинет</span>
     </nav>
 
     <section class="section" id="account-root">
@@ -60,9 +76,9 @@
         <h1 class="auth__title">Личный кабинет</h1>
         <p class="auth__lead">Войдите или создайте аккаунт, чтобы видеть избранное и свои заявки.</p>
 
-        <div class="segmented" role="tablist">
-          <button class="segmented__btn" type="button" role="tab" data-auth-tab="login" aria-selected="true">Вход</button>
-          <button class="segmented__btn" type="button" role="tab" data-auth-tab="register" aria-selected="false">Регистрация</button>
+        <div class="segmented" role="group" aria-label="Вход или регистрация">
+          <button class="segmented__btn" type="button" data-auth-tab="login" aria-pressed="true">Вход</button>
+          <button class="segmented__btn" type="button" data-auth-tab="register" aria-pressed="false">Регистрация</button>
         </div>
 
         <p class="form-error" id="auth-error" role="alert" hidden></p>
@@ -171,6 +187,17 @@
         <p class="site-footer__text">Все права защищены.</p>
       </div>
 
+      <nav class="site-footer__nav" aria-label="Навигация в подвале">
+        <h2 class="site-footer__heading">Разделы</h2>
+        <ul class="site-footer__links">
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="category.html">Категории</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="order.html">Оставить заявку</a></li>
+          <li><a href="account.html">Личный кабинет</a></li>
+        </ul>
+      </nav>
+
       <div class="site-footer__contacts">
         <h2 class="site-footer__heading">Контакты</h2>
         <ul class="site-footer__links">
@@ -180,16 +207,6 @@
           <li>пн–пт, 9:00–18:00</li>
         </ul>
       </div>
-
-      <nav class="site-footer__nav" aria-label="Навигация в подвале">
-        <h2 class="site-footer__heading">Разделы</h2>
-        <ul class="site-footer__links">
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="category.html">Категории</a></li>
-          <li><a href="account.html">Личный кабинет</a></li>
-          <li><a href="order.html">Оставить заявку</a></li>
-        </ul>
-      </nav>
     </div>
   </footer>
 
