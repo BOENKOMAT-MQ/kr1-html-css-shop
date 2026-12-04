@@ -110,7 +110,6 @@ func toPublic(u User) publicUser {
 }
 
 /* ---------- Товары ---------- */
-
 // GET /api/products?cat=iphone&min=1000&max=200000&sort=asc|desc&q=macbook
 func (a *API) listProducts(w http.ResponseWriter, r *http.Request) {
  q := r.URL.Query()
@@ -156,10 +155,7 @@ func (a *API) getProduct(w http.ResponseWriter, r *http.Request) {
 
 /* ---------- Авторизация ---------- */
 
-type
-
-
-ntials struct {
+type credentials struct {
  Name     string `json:"name"`
  Email    string `json:"email"`
  Password string `json:"password"`
@@ -263,8 +259,9 @@ func (a *API) addFavorite(w http.ResponseWriter, r *http.Request, u User) {
  id := r.PathValue("id")
  if _, ok := a.store.Product(id); !ok {
   writeError(w, http.StatusNotFound, "Товар не найден.")
-  return
- }
+
+
+}
  if err := a.store.SetFavorite(u.ID, id, true); err != nil {
   writeError(w, http.StatusInternalServerError, "Не удалось сохранить избранное.")
   return
@@ -281,7 +278,6 @@ func (a *API) removeFavorite(w http.ResponseWriter, r *http.Request, u User) {
 }
 
 /* ---------- Заявки ---------- */
-
 func (a *API) createOrder(w http.ResponseWriter, r *http.Request) {
  var in struct {
   ProductID string `json:"productId"`
@@ -302,10 +298,7 @@ func (a *API) createOrder(w http.ResponseWriter, r *http.Request) {
  phone := strings.TrimSpace(in.Phone)
  switch {
  case len([]rune(name)) < 2:
-  writeError(w, http.StatusBadRequest, "Введите имя (мин
-
-
-имум 2 символа).")
+  writeError(w, http.StatusBadRequest, "Введите имя (минимум 2 символа).")
   return
  case !validEmail(email):
   writeError(w, http.StatusBadRequest, "Введите корректный e-mail.")
@@ -350,4 +343,4 @@ func (a *API) createOrder(w http.ResponseWriter, r *http.Request) {
 
 func (a *API) listOrders(w http.ResponseWriter, _ *http.Request, u User) {
  writeJSON(w, http.StatusOK, a.store.OrdersFor(u.ID, u.Email))
-} crede
+}

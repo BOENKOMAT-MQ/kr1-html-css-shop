@@ -170,12 +170,7 @@ func (s *Store) CreateUser(name, email, password string) (User, error) {
  return u, s.save()
 }
 
-func (s *Store) UserByEmail
-Parking Page
-u.Email
-
-
-ail string) (User, bool) {
+func (s *Store) UserByEmail(email string) (User, bool) {
  s.mu.RLock()
  defer s.mu.RUnlock()
  for _, u := range s.db.Users {
@@ -209,7 +204,7 @@ func (s *Store) UpdateUser(id string, name, phone, city *string) (User, error) {
    s.db.Users[i].Name = *name
   }
   if phone != nil {
-   s.db.Users[i].Phone = @id635923506 (*phone)
+   s.db.Users[i].Phone = *phone
   }
   if city != nil {
    s.db.Users[i].City = *city

@@ -61,7 +61,7 @@ func staticHandler(dir string) http.Handler {
  files := http.FileServer(http.Dir(dir))
  return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
   for _, part := range strings.Split(r.URL.Path, "/") {
-   if part == "backend" || strings.HasPrefix(part, ".") && part != "" {
+   if part == "backend" || (strings.HasPrefix(part, ".") && part != "") {
     http.NotFound(w, r)
     return
    }
