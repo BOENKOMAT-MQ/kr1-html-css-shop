@@ -1629,6 +1629,7 @@ summary:focus-visible {
    =============================== */
 
 .site-footer {
+  padding-bottom: 64px; /* чтобы плавающие кнопки чата и «вверх» не закрывали текст подвала */
   color: var(--color-muted);
   background-color: var(--color-bg-alt);
   border-top: 1px solid var(--color-border);
@@ -2381,6 +2382,19 @@ summary:focus-visible {
   }
 }
 
+/* Описание сайта в подвале */
+.site-footer__about {
+  max-width: 300px;
+  margin-bottom: var(--space-sm);
+}
+
+@media (max-width: 800px) {
+  .site-footer__about {
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
 /* Значки в контактах подвала */
 .site-footer__links--icons li {
   display: flex;
@@ -2390,10 +2404,11 @@ summary:focus-visible {
 }
 
 .site-footer__icon {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  color: var(--color-primary);
+  flex: 0 0 22px;
+  width: 22px;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
 }
 
 @media (max-width: 800px) {
