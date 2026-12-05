@@ -2541,3 +2541,27 @@ summary:focus-visible {
     max-height: 150px;
   }
 }
+
+/* Телефон: подвал сеткой (бренд сверху, «Разделы» и «Контакты» рядом) */
+@media (max-width: 600px) {
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg) var(--space-md);
+    text-align: left;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .site-footer__nav,
+  .site-footer__contacts {
+    text-align: left;
+  }
+
+  .site-footer__links--icons li {
+    justify-content: flex-start;
+    font-size: 14px;
+  }
+}
