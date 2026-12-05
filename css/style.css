@@ -2593,4 +2593,55 @@ main
   opacity: 0.8;
   transform: translateX(-50%);
 }
+ feature/html-css-start-page
+main
+=======
+
+/* Телефон: сетка в 2 колонки (главная, каталог, категории) */
+@media (max-width: 600px) {
+  .products-grid,
+  .category-grid,
+  .catalog-products .products-grid,
+  .cabinet__panel .products-grid,
+  .tiles,
+  .advantages-list,
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .product-card__media {
+    height: 150px;
+  }
+
+  .product-card__body {
+    padding: var(--space-sm);
+  }
+
+  .product-card__badge {
+    top: var(--space-sm);
+    left: var(--space-sm);
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+
+  .tile {
+    min-height: 0;
+    padding: var(--space-md) var(--space-sm) 0;
+  }
+
+  .tile__title {
+    font-size: 20px;
+  }
+
+  .tile__text {
+    font-size: 14px;
+  }
+
+  .tile__links {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+}
 main
