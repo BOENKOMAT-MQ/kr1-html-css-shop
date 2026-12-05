@@ -2381,6 +2381,27 @@ summary:focus-visible {
   }
 }
 
+/* Значки в контактах подвала */
+.site-footer__links--icons li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.site-footer__icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+}
+
+@media (max-width: 800px) {
+  .site-footer__links--icons li {
+    justify-content: center;
+  }
+}
+
 /* Уважаем настройку «уменьшить движение» */
 @media (prefers-reduced-motion: reduce) {
   *,

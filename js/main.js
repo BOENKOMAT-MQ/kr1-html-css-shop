@@ -1,5 +1,5 @@
 /* ==========================================================
-   ShopProject — общий скрипт
+   TechPoint — общий скрипт
    Содержание:
    1. Хранилище и утилиты
    2. Тема (светлая / тёмная) с эффектом «наплыва»
@@ -636,7 +636,7 @@
         const element = $(selector);
         if (element) { element.setAttribute('content', value); }
       };
-      document.title = `${product.name} — купить, цена ${formatPrice(product.price)} | ShopProject`;
+      document.title = `${product.name} — купить, цена ${formatPrice(product.price)} | TechPoint`;
       setMeta('meta[name="description"]', seoDescription);
       setMeta('meta[property="og:title"]', document.title);
       setMeta('meta[property="og:description"]', seoDescription);
@@ -992,7 +992,7 @@
       { keys: ['спасибо', 'благодар'], text: 'Всегда пожалуйста! Если появятся вопросы — пишите.' }
     ];
     const FALLBACK = 'Не совсем понял вопрос. Выберите тему ниже или оставьте заявку — менеджер ответит лично.';
-    const GREETING = 'Здравствуйте! Я помощник ShopProject. Чем могу помочь?';
+    const GREETING = 'Здравствуйте! Я помощник TechPoint. Чем могу помочь?';
     const CHIPS = ['Доставка', 'Гарантия', 'Оплата', 'Trade-in', 'Позвать оператора'];
 
     let history = store.get('shop_chat', []);
