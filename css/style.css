@@ -2450,11 +2450,40 @@ summary:focus-visible {
   text-align: center;
 }
 
-@media (max-width: 600px) {
-  .to-top {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-    border-radius: 12px;
-  }
+/* Кнопка «наверх» в виде телефона */
+.to-top {
+  position: fixed;
+  width: 38px;
+  height: 64px;
+  padding-top: 6px;
+  font-size: 20px;
+  line-height: 1;
+  border: 3px solid var(--color-white);
+  border-radius: 12px;
+}
+
+.to-top::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--color-white);
+  opacity: 0.8;
+  transform: translateX(-50%);
+}
+
+.to-top::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  opacity: 0.8;
+  transform: translateX(-50%);
 }
