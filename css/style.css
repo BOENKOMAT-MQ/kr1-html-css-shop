@@ -1,3 +1,5 @@
+feature/html-css-start-page
+
 /* ===============================
    1. Переменные проекта (светлая и тёмная темы)
    =============================== */
@@ -74,10 +76,13 @@
 /* ===============================
    2. Базовые стили
    =============================== */
+ main
 
 * {
   box-sizing: border-box;
 }
+
+feature/html-css-start-page
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -85,10 +90,15 @@ html {
   scroll-padding-top: 90px;
 }
 
+main
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.5;
+feature/html-css-start-page
+  color: #222222;
+  background-color: #ffffff;
+
   color: var(--color-text);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
@@ -778,6 +788,7 @@ summary:focus-visible {
   flex-direction: column;
   gap: var(--space-xs);
   padding: var(--space-lg);
+main
 }
 
 .product-card__category {
@@ -877,6 +888,98 @@ summary:focus-visible {
 .fav-btn[aria-pressed="true"] svg {
   fill: #ff2d55;
 }
+
+feature/html-css-start-page
+header ,
+footer {
+  background-color: #f2f2f2;
+}
+
+.site-header {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.site-logo {
+  font-weight: bold;
+  text-decoration: none;
+  color: #222222;
+}
+
+.site-nav__list {
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+
+.site-nav__list li {
+  margin-bottom: 8px;
+}
+
+.site-nav__list a {
+  color: #0057b8;
+  text-decoration: none;
+}
+
+.site-nav__list a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  padding: 32px 20px;
+  background-color: #eef5ff;
+  border-radius: 12px;
+}
+
+.section {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+}
+
+.section h2 {
+  margin-top: 0;
+}
+
+.product-card {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.product-card h3 {
+  margin-top: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 16px;
+  color: #ffffff;
+  background-color: #0057b8;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.button:hover {
+  background-color: #003f86;
+}
+
+.aside-info {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  padding: 16px;
+  border-left: 4px solid #0057b8;
+  background-color: #f7f7f7;
+}
+
+
+
+
+
+
 
 .fav-btn--inline {
   position: static;
@@ -2433,6 +2536,9 @@ summary:focus-visible {
     transform: none;
   }
 }
+ feature/html-css-start-page
+main
+=======
 .site-header__logo {
   display: inline-flex;
   align-items: center;
@@ -2487,6 +2593,9 @@ summary:focus-visible {
   opacity: 0.8;
   transform: translateX(-50%);
 }
+ feature/html-css-start-page
+main
+=======
 
 /* Телефон: сетка в 2 колонки (главная, каталог, категории) */
 @media (max-width: 600px) {
@@ -2534,34 +2643,5 @@ summary:focus-visible {
     align-items: center;
     gap: var(--space-xs);
   }
-
-  .tile__image {
-    margin-top: var(--space-sm);
-    max-width: 90%;
-    max-height: 150px;
-  }
 }
-
-/* Телефон: подвал сеткой (бренд сверху, «Разделы» и «Контакты» рядом) */
-@media (max-width: 600px) {
-  .site-footer__inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-lg) var(--space-md);
-    text-align: left;
-  }
-
-  .site-footer__brand {
-    grid-column: 1 / -1;
-    text-align: center;
-  }
-
-  .site-footer__nav,
-  .site-footer__contacts {
-    text-align: left;
-  }
-
-  .site-footer__links--icons li {
-    justify-content: flex-start;
-    font-size: 14px;
-  }
-}
+main
