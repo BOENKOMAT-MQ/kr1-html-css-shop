@@ -2534,4 +2534,10 @@ summary:focus-visible {
     align-items: center;
     gap: var(--space-xs);
   }
+
+  .tile__image {
+    margin-top: var(--space-sm);
+    max-width: 90%;
+    max-height: 150px;
+  }
 }
