@@ -3,4 +3,4 @@ Allow: /
 Disallow: /account.html
 Disallow: /order.html
 
-Sitemap: https://boenkomat-mq.github.io/kr4-js-shop/sitemap.xml
+Sitemap: https://boenkomat-mq.github.io/kr1-html-css-shop/sitemap.xml
