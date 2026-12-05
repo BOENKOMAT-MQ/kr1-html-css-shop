@@ -392,7 +392,7 @@
       const imageUrl = new URL(product.img, document.baseURI).href;
       const seoDescription = (product.desc.length > 150 ? product.desc.slice(0, 147) + '…' : product.desc) +
         ' Цена: ' + formatPrice(product.price);
-      const setMeta = (selector, value) => {
+      const setMeta = (selector, value)=> {
         const element = $(selector);
         if (element) { element.setAttribute('content', value); }
       };
@@ -403,7 +403,7 @@
       setMeta('meta[property="og:url"]', pageUrl);
       setMeta('meta[property="og:image"]', imageUrl);
       setMeta('meta[name="twitter:title"]', document.title);
-      setMeta('meta[name="twitter:description"]', seoDescription);
+      setMeta('meta[name="twitter:descript ion"]', seoDescription);
       setMeta('meta[name="twitter:image"]', imageUrl);
       const canonical = $('link[rel="canonical"]');
       if (canonical) { canonical.href = pageUrl; }
