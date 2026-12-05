@@ -2433,3 +2433,28 @@ summary:focus-visible {
     transform: none;
   }
 }
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  flex: none;
+  color: var(--color-primary);
+}
+
+.site-footer__copyright {
+  margin: var(--space-lg) 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .to-top {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    border-radius: 12px;
+  }
+}
