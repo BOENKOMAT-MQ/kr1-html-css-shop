@@ -1,11 +1,11 @@
 /* ==========================================================
-   ShopProject — общий скрипт
+   TechPoint — общий скрипт
    Содержание:
    1. Хранилище и утилиты
    2. Тема (светлая / тёмная) с эффектом «наплыва»
    3. Меню-бургер
    4. Авторизация и избранное
-   5. Карточки товаров
+   5. Карточки товаров, живой поиск, «недавно смотрели», отзывы
    6. Каталог: фильтры и сортировка
    7. Страница товара
    8. Личный кабинет
@@ -307,6 +307,246 @@
       </article>`;
   }
 
+  /* ---------- 5а. Живой поиск в шапке ---------- */
+
+  const searchToggle = $('#search-toggle');
+  const searchBox = $('#search-box');
+  const searchInput = $('#search-input');
+  const searchResults = $('#search-results');
+
+  if (searchToggle && searchBox && searchInput && searchResults) {
+    const MAX_RESULTS = 5;
+
+    /* Русские запросы превращаем в названия товаров: «айфон» → iphone */
+    const ALIASES = {
+      'айфон': 'iphone', 'макбук': 'macbook', 'айпад': 'ipad', 'имак': 'imac',
+      'вотч': 'watch', 'часы': 'watch', 'эйрподс': 'airpods', 'аирподс': 'airpods',
+      'наушники': 'airpods', 'ноутбук': 'macbook'
+    };
+    const normalizeWord = (word) => {
+      if (word.length < 3) return word;
+      const key = Object.keys(ALIASES).find((alias) => alias.startsWith(word));
+      return key ? ALIASES[key] : word;
+    };
+
+    const findMatches = (query) => {
+      const words = query.toLowerCase().split(/\s+/).filter(Boolean).map(normalizeWord);
+      if (!words.length) return [];
+      return PRODUCTS.filter((product) => {
+        const haystack = `${product.name} ${product.catName} ${product.short}`.toLowerCase();
+        return words.every((word) => haystack.includes(word));
+      });
+    };
+
+    const renderSearch = () => {
+      const query = searchInput.value.trim();
+      if (!query) {
+        searchResults.hidden = true;
+        searchResults.innerHTML = '';
+        return;
+      }
+      const matches = findMatches(query);
+      searchResults.hidden = false;
+      if (!matches.length) {
+        searchResults.innerHTML = '<li class="header-search__empty">Ничего не найдено. Попробуйте «iPhone» или «Mac».</li>';
+        return;
+      }
+      searchResults.innerHTML = matches.slice(0, MAX_RESULTS).map((product) => `
+        <li><a class="header-search__item" href="product.html?id=${product.id}">
+          <span class="header-search__thumb">${pictureHtml(product.img, '', { className: 'header-search__img', sizes: '48px' })}</span>
+          <span class="header-search__text">
+            <span class="header-search__name">${escapeHtml(product.name)}</span>
+            <span class="header-search__meta">${escapeHtml(product.catName)} · ${formatPrice(product.price)}</span>
+          </span>
+        </a></li>`).join('') +
+        (matches.length > MAX_RESULTS
+          ? `<li class="header-search__empty">Показаны первые ${MAX_RESULTS} из ${matches.length}</li>` : '');
+    };
+
+    const openSearch = () => {
+      searchBox.hidden = false;
+      searchToggle.setAttribute('aria-expanded', 'true');
+      searchInput.focus();
+      renderSearch();
+    };
+    const closeSearch = () => {
+      searchBox.hidden = true;
+      searchToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    searchToggle.addEventListener('click', () => (searchBox.hidden ? openSearch() : closeSearch()));
+    searchInput.addEventListener('input', renderSearch);
+
+    searchInput.addEventListener('keydown', (event) => {
+      const links = $$('.header-search__item', searchResults);
+      if (event.key === 'ArrowDown' && links.length) {
+        event.preventDefault();
+        links[0].focus();
+      } else if (event.key === 'Enter' && links.length) {
+        event.preventDefault();
+        location.href = links[0].href;
+      }
+    });
+
+    searchResults.addEventListener('keydown', (event) => {
+      const links = $$('.header-search__item', searchResults);
+      const index = links.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        (links[index + 1] || links[0]).focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (index <= 0) searchInput.focus(); else links[index - 1].focus();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !searchBox.hidden) {
+        closeSearch();
+        searchToggle.focus();
+      } else if (event.key === '/' && searchBox.hidden &&
+        !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+        event.preventDefault();
+        openSearch();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!searchBox.hidden && !event.target.closest('#header-search')) closeSearch();
+    });
+  }
+
+  /* ---------- 5б. «Вы недавно смотрели» ---------- */
+
+  const RECENT_KEY = 'shop_recent';
+  const RECENT_MAX = 6;
+  const RECENT_SHOWN = 3;
+  let currentProductId = null;
+
+  const Recent = {
+    list() {
+      const ids = store.get(RECENT_KEY, []);
+      return Array.isArray(ids) ? ids.filter((id) => findProduct(id)) : [];
+    },
+    add(id) {
+      store.set(RECENT_KEY, [id, ...this.list().filter((item) => item !== id)].slice(0, RECENT_MAX));
+    },
+    clear() {
+      store.remove(RECENT_KEY);
+    }
+  };
+
+  function renderRecent() {
+    const section = $('#recent');
+    const grid = $('#recent-grid');
+    if (!section || !grid) return;
+    const items = Recent.list()
+      .filter((id) => id !== currentProductId)
+      .slice(0, RECENT_SHOWN)
+      .map(findProduct);
+    section.hidden = items.length === 0;
+    grid.innerHTML = items.map((item) => cardHtml(item)).join('');
+    refreshFavUi();
+  }
+
+  const recentClear = $('#recent-clear');
+  if (recentClear) {
+    recentClear.addEventListener('click', () => {
+      Recent.clear();
+      renderRecent();
+      showToast('История просмотров очищена.');
+    });
+  }
+
+  /* ---------- 5в. Отзывы о магазине (страница «Контакты») ---------- */
+
+  const reviewsList = $('#reviews-list');
+  const reviewForm = $('#review-form');
+  if (reviewsList && reviewForm) {
+    const REVIEWS_KEY = 'shop_store_reviews';
+    const REVIEWS_PAGE = 4;
+    const seedReviews = [
+      { id: 's1', name: 'Александр', rating: 5, date: '2026-10-15', text: 'Оставил заявку вечером, а утром уже позвонил менеджер. Всё объяснили по характеристикам и срокам.' },
+      { id: 's2', name: 'Мария', rating: 4, date: '2026-10-18', text: 'Удобный сайт и быстрый ответ в чате. Хотелось бы больше вариантов по цветам.' },
+      { id: 's3', name: 'Дмитрий', rating: 5, date: '2026-11-02', text: 'Сдал старый смартфон по trade-in, скидку посчитали честно. Рекомендую.' }
+    ];
+    const summaryEl = $('#reviews-summary');
+    const moreButton = $('#reviews-more');
+    const errorEl = $('#rv-error');
+    let expanded = false;
+
+    const loadReviews = () => {
+      const saved = store.get(REVIEWS_KEY, null);
+      return Array.isArray(saved) ? saved : seedReviews;
+    };
+    const rate = (review) => Math.min(5, Math.max(1, Math.round(Number(review.rating)) || 5));
+    const plural = (n, one, few, many) => {
+      const m10 = n % 10;
+      const m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return one;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+      return many;
+    };
+    const formatDate = (iso) => {
+      const date = new Date(iso);
+      return Number.isNaN(date.getTime())
+        ? '' : date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    };
+
+    const renderReviews = () => {
+      const reviews = loadReviews().slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const shown = expanded ? reviews : reviews.slice(0, REVIEWS_PAGE);
+      reviewsList.innerHTML = shown.map((review) => `
+        <article class="review">
+          <div class="review__header">
+            <h3 class="review__author">${escapeHtml(String(review.name))}</h3>
+            <span class="review__rating" aria-label="Оценка ${rate(review)} из 5">${'★'.repeat(rate(review))}${'☆'.repeat(5 - rate(review))}</span>
+          </div>
+          <p class="review__date">${formatDate(review.date)}</p>
+          <p class="review__text">${escapeHtml(String(review.text))}</p>
+        </article>`).join('');
+      if (summaryEl) {
+        const average = reviews.reduce((sum, review) => sum + rate(review), 0) / (reviews.length || 1);
+        summaryEl.textContent = reviews.length
+          ? `Средняя оценка ${average.toFixed(1).replace('.', ',')} из 5 · ${reviews.length} ${plural(reviews.length, 'отзыв', 'отзыва', 'отзывов')}`
+          : 'Пока нет отзывов — станьте первым.';
+      }
+      if (moreButton) {
+        moreButton.hidden = reviews.length <= REVIEWS_PAGE;
+        moreButton.textContent = expanded ? 'Скрыть' : `Показать все (${reviews.length})`;
+      }
+    };
+
+    if (moreButton) {
+      moreButton.addEventListener('click', () => {
+        expanded = !expanded;
+        renderReviews();
+      });
+    }
+
+    reviewForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = $('#rv-name').value.trim();
+      const text = $('#rv-text').value.trim();
+      const rating = parseInt($('#rv-rating').value, 10);
+      let message = '';
+      if (name.length < 2) message = 'Введите имя (минимум 2 символа).';
+      else if (text.length < 10) message = 'Напишите отзыв подробнее (минимум 10 символов).';
+      else if (!(rating >= 1 && rating <= 5)) message = 'Выберите оценку.';
+      errorEl.textContent = message;
+      errorEl.hidden = !message;
+      if (message) return;
+
+      store.set(REVIEWS_KEY, [{ id: 'r' + Date.now(), name, rating, date: new Date().toISOString(), text }, ...loadReviews()]);
+      reviewForm.reset();
+      expanded = false;
+      renderReviews();
+      showToast('Спасибо! Ваш отзыв добавлен.');
+    });
+
+    renderReviews();
+  }
+
   /* ---------- 6. Каталог: фильтры и сортировка ---------- */
 
   const catalogGrid = $('#catalog-grid');
@@ -396,7 +636,7 @@
         const element = $(selector);
         if (element) { element.setAttribute('content', value); }
       };
-      document.title = `${product.name} — купить, цена ${formatPrice(product.price)} | ShopProject`;
+      document.title = `${product.name} — купить, цена ${formatPrice(product.price)} | TechPoint`;
       setMeta('meta[name="description"]', seoDescription);
       setMeta('meta[property="og:title"]', document.title);
       setMeta('meta[property="og:description"]', seoDescription);
@@ -445,6 +685,9 @@
           .sort((a, b) => (a.cat === product.cat ? -1 : 0) - (b.cat === product.cat ? -1 : 0))
           .slice(0, 3).map((item) => cardHtml(item)).join('');
       }
+
+      currentProductId = product.id;
+      Recent.add(product.id);
     }
   }
 
@@ -593,6 +836,7 @@
     renderAccount();
   }
 
+  renderRecent();
   refreshFavUi();
 
   /* ---------- 9. Заявка и модальное окно ---------- */
@@ -748,7 +992,7 @@
       { keys: ['спасибо', 'благодар'], text: 'Всегда пожалуйста! Если появятся вопросы — пишите.' }
     ];
     const FALLBACK = 'Не совсем понял вопрос. Выберите тему ниже или оставьте заявку — менеджер ответит лично.';
-    const GREETING = 'Здравствуйте! Я помощник ShopProject. Чем могу помочь?';
+    const GREETING = 'Здравствуйте! Я помощник TechPoint. Чем могу помочь?';
     const CHIPS = ['Доставка', 'Гарантия', 'Оплата', 'Trade-in', 'Позвать оператора'];
 
     let history = store.get('shop_chat', []);

@@ -121,7 +121,7 @@ GitHub Pages:  https://boenkomat-mq.github.io/kr1-html-css-shop/
 - иконка сайта `images/favicon.svg`;
 - осмысленные подписи ссылок («Подробнее iPhone 15»), один `h1` на странице, `alt` у всех изображений.
 
-Адреса в `canonical`, `og:url`, `sitemap.xml` и `robots.txt` указаны для `https://boenkomat-mq.github.io/kr4-js-shop/`. Если репозиторий называется иначе, замените этот адрес во всех файлах (поиск по `kr4-js-shop`).
+Адреса в `canonical`, `og:url`, `sitemap.xml` и `robots.txt` указаны для `https://boenkomat-mq.github.io/kr1-html-css-shop/`. Если репозиторий называется иначе, замените этот адрес во всех файлах (поиск по `kr1-html-css-shop`).
 
 ## Проверка адаптивности и доступности
 

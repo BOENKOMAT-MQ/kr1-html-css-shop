@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/</loc><priority>1.0</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/catalog.html</loc><priority>0.9</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/category.html</loc><priority>0.7</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/about.html</loc><priority>0.6</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/contacts.html</loc><priority>0.6</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/product.html?id=iphone-18-pro-max</loc><priority>0.8</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/product.html?id=iphone-15</loc><priority>0.8</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/product.html?id=iphone-18-duo</loc><priority>0.8</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/product.html?id=macbook-pro-16</loc><priority>0.8</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/product.html?id=macbook-air-13</loc><priority>0.8</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/product.html?id=imac-24</loc><priority>0.8</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/product.html?id=ipad-pro-13</loc><priority>0.8</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/product.html?id=apple-watch-ultra</loc><priority>0.8</priority></url>
-  <url><loc>https://boenkomat-mq.github.io/kr4-js-shop/product.html?id=airpods-pro</loc><priority>0.8</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/</loc><priority>1.0</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/catalog.html</loc><priority>0.9</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/category.html</loc><priority>0.7</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/about.html</loc><priority>0.6</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/contacts.html</loc><priority>0.6</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/product.html?id=iphone-18-pro-max</loc><priority>0.8</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/product.html?id=iphone-15</loc><priority>0.8</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/product.html?id=iphone-18-duo</loc><priority>0.8</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/product.html?id=macbook-pro-16</loc><priority>0.8</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/product.html?id=macbook-air-13</loc><priority>0.8</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/product.html?id=imac-24</loc><priority>0.8</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/product.html?id=ipad-pro-13</loc><priority>0.8</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/product.html?id=apple-watch-ultra</loc><priority>0.8</priority></url>
+  <url><loc>https://boenkomat-mq.github.io/kr1-html-css-shop/product.html?id=airpods-pro</loc><priority>0.8</priority></url>
 </urlset>

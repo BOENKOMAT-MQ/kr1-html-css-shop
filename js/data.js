@@ -1,5 +1,5 @@
 /* ==========================================================
-   ShopProject — данные и учебные функции (контрольная работа №4)
+   TechPoint — данные и учебные функции (контрольная работа №4)
    Содержание:
    1. Базовые типы данных: строки, числа, логические значения, объект
    2. Функции: formatPrice, calculateDiscount, getProductStatus, getShortDescription
@@ -10,7 +10,7 @@
 
 /* ---------- 1. Типы данных ---------- */
 
-const shopName = 'ShopProject';            // строка (string)
+const shopName = 'TechPoint';            // строка (string)
 const currency = 'руб.';                   // строка (string)
 const freeDeliveryFrom = 100000;           // число (number)
 const isShopOpen = true;                   // логическое значение (boolean)
