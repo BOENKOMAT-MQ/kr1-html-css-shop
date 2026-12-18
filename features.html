@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Сервисы TechPoint — конфигуратор, trade-in, рассрочка и другое</title>
+  <meta name="description" content="Сервисы TechPoint на React: конфигуратор iPhone, trade-in, калькулятор рассрочки, подборщик, комплекты со скидкой, история цены, статус заявки и админ-панель.">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="Назаренко Максим">
+  <meta name="theme-color" content="#0071e3">
+  <link rel="canonical" href="https://boenkomat-mq.github.io/kr1-html-css-shop/features.html">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TechPoint">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Сервисы TechPoint — конфигуратор, trade-in, рассрочка и другое">
+  <meta property="og:description" content="Интерактивные сервисы магазина TechPoint на React.">
+  <meta property="og:url" content="https://boenkomat-mq.github.io/kr1-html-css-shop/features.html">
+  <meta property="og:image" content="https://boenkomat-mq.github.io/kr1-html-css-shop/images/phone1-800.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Сервисы TechPoint — конфигуратор, trade-in, рассрочка и другое">
+  <meta name="twitter:description" content="Интерактивные сервисы магазина TechPoint на React.">
+  <meta name="twitter:image" content="https://boenkomat-mq.github.io/kr1-html-css-shop/images/phone1-800.jpg">
+  <script>
+    /* Ставим тему до отрисовки страницы, чтобы не было вспышки */
+    try {
+      var t = localStorage.getItem('shop_theme');
+      if (!t) { t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/features.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html"><svg class="logo-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="6.5" y="2" width="11" height="20" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="18.6" r="1" fill="currentColor"/></svg>Tech<span>Point</span></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <div class="header-search" id="header-search">
+          <button class="icon-btn" id="search-toggle" type="button" aria-label="Поиск по товарам" aria-expanded="false" aria-controls="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+          <div class="header-search__box" id="search-box" hidden>
+            <input class="header-search__input" id="search-input" type="search" placeholder="Найти товар: iPhone, MacBook…" autocomplete="off" aria-label="Поиск по товарам">
+            <ul class="header-search__results" id="search-results" aria-live="polite" hidden></ul>
+          </div>
+        </div>
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="icon-btn account-link" href="account.html" aria-label="Личный кабинет">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span class="account-link__badge" id="fav-badge" hidden>0</span>
+        </a>
+        <button class="icon-btn burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page">Сервисы</span>
+    </nav>
+    <section class="section section--first">
+      <h1 class="section__title">Сервисы TechPoint</h1>
+      <p class="section__lead">Восемь интерактивных блоков на React. Выберите вкладку.</p>
+      <div id="react-root"><p class="fx-muted">Загрузка…</p></div>
+      <noscript><p>Для работы сервисов нужен JavaScript.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">Tech<span>Point</span></p>
+        <p class="site-footer__text site-footer__about">Интернет-магазин техники Apple: iPhone, Mac, iPad, Watch и AirPods. Официальная гарантия, доставка по России и оформление заявки онлайн.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Навигация в подвале">
+        <h2 class="site-footer__heading">Разделы</h2>
+        <ul class="site-footer__links">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О нас</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__contacts">
+        <h2 class="site-footer__heading">Контакты</h2>
+        <ul class="site-footer__links site-footer__links--icons">
+          <li><span class="site-footer__icon" aria-hidden="true">📍</span><span>г. Москва, ул. Тверская, д. 12</span></li>
+          <li><span class="site-footer__icon" aria-hidden="true">📞</span><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><span class="site-footer__icon" aria-hidden="true">🕒</span><span>пн–пт, 9:00–18:00</span></li>
+          <li><span class="site-footer__icon" aria-hidden="true">✉️</span><a href="mailto:info@example.com">info@example.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__copyright">&copy; 2026 TechPoint. Все права защищены.</p>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="Наверх">&uarr;</a>
+
+  <!-- Виджет чата с поддержкой (слева внизу) -->
+  <div class="chat" id="chat">
+    <button class="chat__toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Открыть чат с поддержкой">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>
+      <span class="chat__dot" hidden></span>
+    </button>
+    <section class="chat__panel" id="chat-panel" aria-label="Чат с поддержкой" hidden>
+      <header class="chat__header">
+        <div class="chat__avatar" aria-hidden="true">S</div>
+        <div class="chat__who">
+          <strong>Поддержка TechPoint</strong>
+          <small>онлайн · отвечаем за минуту</small>
+        </div>
+        <button class="chat__close" id="chat-close" type="button" aria-label="Закрыть чат">&times;</button>
+      </header>
+      <div class="chat__messages" id="chat-messages" aria-live="polite"></div>
+      <div class="chat__chips" id="chat-chips"></div>
+      <form class="chat__form" id="chat-form" autocomplete="off">
+        <input class="chat__input" id="chat-input" type="text" placeholder="Напишите сообщение…" maxlength="300" aria-label="Сообщение" required>
+        <button class="chat__send" type="submit" aria-label="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+      </form>
+    </section>
+  </div>
+  <!-- React + Babel с CDN: страница работает без сборки (Vite не нужен) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
+  <script type="text/babel">
+const { useState, useEffect, useMemo, useReducer } = React;
+const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+/* Реальные товары магазина из js/products.js */
+const CATALOG = window.PRODUCTS || [];
+const byId = id => CATALOG.find(p => p.id === id);
+const TAGS = { iphone: 'phone', mac: 'work', ipad: 'work', watch: 'sport', audio: 'music' };
+const budgetOf = p => p.price < 40000 ? 'low' : p.price < 150000 ? 'mid' : 'high';
+
+const Chip = ({ on, ...p }) => <button type="button" className={'fx-chip' + (on ? ' is-on' : '')} aria-pressed={!!on} {...p} />;
+const Row = ({ label, children }) => <div className="fx-row"><b>{label}</b>{children}</div>;
+const Card = ({ title, hint, children }) => (
+  <section className="fx-card" role="tabpanel"><h2>{title}</h2><p className="fx-hint">{hint}</p>{children}</section>
+);
+const ProductSelect = ({ value, onChange }) => (
+  <select value={value} onChange={e => onChange(e.target.value)} aria-label="Товар">
+    {CATALOG.map(p => <option key={p.id} value={p.id}>{p.name} — {fmt(p.price)}</option>)}
+  </select>
+);
+
+/* 1. Конфигуратор: useReducer + производное состояние */
+const COLORS = { 'Чёрный': '#23252b', 'Синий': '#4d79c7', 'Розовый': '#e6aab9' };
+const MEM = { 128: 0, 256: 10000, 512: 25000 };
+function Configurator() {
+  const base = byId('iphone-15');
+  const [s, d] = useReducer((s, a) => ({ ...s, ...a }), { mem: 128, color: 'Синий', care: false });
+  const total = base.price + MEM[s.mem] + (s.care ? 9000 : 0);
+  return <Card title="Конфигуратор iPhone 15" hint="Выберите параметры: цена пересчитывается сразу.">
+    <img className="fx-thumb" src={base.img} alt={base.name} style={{ borderColor: COLORS[s.color] }} />
+    <Row label="Память">{Object.keys(MEM).map(m => <Chip key={m} on={s.mem == m} onClick={() => d({ mem: +m })}>{m} ГБ</Chip>)}</Row>
+    <Row label="Цвет">{Object.keys(COLORS).map(c => <Chip key={c} on={s.color === c} onClick={() => d({ color: c })}>{c}</Chip>)}</Row>
+    <Row label="Защита"><Chip on={s.care} onClick={() => d({ care: !s.care })}>Расширенная гарантия +9 000 ₽</Chip></Row>
+    <div className="fx-big">{fmt(total)}</div>
+    <a className="button button--primary" href={'order.html?id=' + base.id}>Оставить заявку</a>
+  </Card>;
+}
+
+/* 2. Trade-in: многошаговая форма */
+const OLD = { 'iPhone 11': 22000, 'iPhone 12': 30000, 'iPhone 13': 40000 };
+const COND = { 'Отличное': 1, 'Хорошее': 0.8, 'Есть дефекты': 0.5 };
+function TradeIn() {
+  const [st, setSt] = useState(0), [m, setM] = useState(null), [c, setC] = useState(null);
+  const val = m && c ? Math.round(OLD[m] * COND[c]) : 0;
+  const target = byId('iphone-15');
+  return <Card title="Trade-in" hint="Оцените старый iPhone и узнайте скидку на новый.">
+    <div className="fx-prog"><i style={{ width: ((st + 1) / 3 * 100) + '%' }} /></div>
+    {st === 0 && <Row label="Шаг 1. Какая у вас модель?">{Object.keys(OLD).map(k => <Chip key={k} onClick={() => { setM(k); setSt(1); }}>{k}</Chip>)}</Row>}
+    {st === 1 && <Row label="Шаг 2. В каком она состоянии?">{Object.keys(COND).map(k => <Chip key={k} onClick={() => { setC(k); setSt(2); }}>{k}</Chip>)}</Row>}
+    {st === 2 && <div><p className="fx-muted">{m}, состояние: {c.toLowerCase()}</p>
+      <div className="fx-big fx-ok">−{fmt(val)}</div><p>{target.name} обойдётся в {fmt(target.price - val)}</p></div>}
+    {st > 0 && <button type="button" className="button button--secondary button--small" onClick={() => { setSt(0); setM(null); setC(null); }}>Начать заново</button>}
+  </Card>;
+}
+
+/* 3. Рассрочка: useMemo */
+function Installment() {
+  const [pid, setPid] = useState('macbook-air-13'), [mo, setMo] = useState(12), [down, setDown] = useState(20);
+  const price = byId(pid).price;
+  const r = useMemo(() => {
+    const loan = price * (1 - down / 100), total = loan * (1 + 0.12 * mo / 12);
+    return { month: total / mo, over: total - loan, all: total + price * down / 100 };
+  }, [price, mo, down]);
+  return <Card title="Калькулятор рассрочки" hint="Ставка 12% годовых. Платёж пересчитывается при каждом изменении.">
+    <Row label="Товар"><ProductSelect value={pid} onChange={setPid} /></Row>
+    <Row label={'Срок: ' + mo + ' мес.'}><input type="range" min="6" max="36" step="6" value={mo} onChange={e => setMo(+e.target.value)} aria-label="Срок рассрочки" /></Row>
+    <Row label={'Первый взнос: ' + down + '% (' + fmt(price * down / 100) + ')'}><input type="range" min="0" max="50" step="5" value={down} onChange={e => setDown(+e.target.value)} aria-label="Первый взнос" /></Row>
+    <div className="fx-big">{fmt(r.month)} / мес.</div>
+    <p className="fx-muted">Переплата {fmt(r.over)}. Всего к оплате {fmt(r.all)}.</p>
+  </Card>;
+}
+
+/* 4. Подборщик */
+const QUIZ = [
+  { q: 'Что вам нужно?', o: [['Телефон', 'phone'], ['Для работы', 'work'], ['Для музыки', 'music'], ['Для спорта', 'sport']] },
+  { q: 'Какой бюджет?', o: [['До 40 000 ₽', 'low'], ['40–150 000 ₽', 'mid'], ['Больше 150 000 ₽', 'high']] }
+];
+function Quiz() {
+  const [a, setA] = useState([]);
+  const done = a.length === QUIZ.length;
+  const top = done ? CATALOG.map(p => ({ ...p, score: Math.round([TAGS[p.cat], budgetOf(p)].filter(t => a.includes(t)).length / 2 * 100) }))
+    .sort((x, y) => y.score - x.score).slice(0, 3) : [];
+  return <Card title="Какой гаджет мне нужен?" hint="Два вопроса, и мы подберём три товара.">
+    {!done && <Row label={'Вопрос ' + (a.length + 1) + ' из 2: ' + QUIZ[a.length].q}>{QUIZ[a.length].o.map(([t, v]) => <Chip key={v} onClick={() => setA([...a, v])}>{t}</Chip>)}</Row>}
+    {done && top.map(p => <div className="fx-res" key={p.id}>
+      <span><img src={p.img} alt="" />{p.name}</span><b>{p.score}% · {fmt(p.price)}</b></div>)}
+    {done && <p><button type="button" className="button button--secondary button--small" onClick={() => setA([])}>Пройти заново</button></p>}
+  </Card>;
+}
+
+/* 5. Комплект: drag-and-drop */
+function Bundle() {
+  const [ids, setIds] = useState([]), [over, setOver] = useState(false);
+  const add = id => byId(id) && setIds(v => v.includes(id) ? v : [...v, id]);
+  const items = ids.map(byId);
+  const sum = items.reduce((s, p) => s + p.price, 0), disc = [0, 0, 5, 10, 15][Math.min(ids.length, 4)];
+  return <Card title="Соберите комплект" hint="Перетащите товары в рамку или нажмите на них. Два товара дают скидку 5%, три — 10%, четыре и больше — 15%.">
+    <div>{CATALOG.map(p => <button type="button" key={p.id} className="fx-chip" draggable
+      onDragStart={e => e.dataTransfer.setData('text/plain', p.id)} onClick={() => add(p.id)}>{p.name}</button>)}</div>
+    <div className={'fx-zone' + (over ? ' is-over' : '')} aria-label="Ваш комплект"
+      onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
+      onDrop={e => { e.preventDefault(); setOver(false); add(e.dataTransfer.getData('text/plain')); }}>
+      {items.length ? items.map(p => <Chip key={p.id} on onClick={() => setIds(ids.filter(i => i !== p.id))}>{p.name} ✕</Chip>)
+        : <span className="fx-muted">Перетащите товары сюда</span>}
+    </div>
+    <div className="fx-big">{fmt(sum * (1 - disc / 100))}</div>
+    {disc > 0 && <p className="fx-ok">Скидка {disc}%. Вы экономите {fmt(sum * disc / 100)}.</p>}
+  </Card>;
+}
+
+/* 6. История цены и подписка */
+function PriceHistory() {
+  const [pid, setPid] = useState('iphone-15'), [watch, setWatch] = useState({});
+  const p = byId(pid), seed = CATALOG.indexOf(p) + 1;
+  const pts = useMemo(() => Array.from({ length: 12 }, (_, i) =>
+    i === 11 ? p.price : Math.round(p.price * (1 + Math.sin(i * 1.3 + seed) * 0.07 + (11 - i) * 0.004))), [p]);
+  const mx = Math.max(...pts), mn = Math.min(...pts), drop = Math.round((mx - p.price) / mx * 100);
+  const xy = pts.map((v, i) => (i * 28 + 10) + ',' + (110 - (v - mn) / (mx - mn || 1) * 90)).join(' ');
+  return <Card title="История цены" hint="Цена за последние 12 недель (демо-данные). Подпишитесь, чтобы не пропустить снижение.">
+    <ProductSelect value={pid} onChange={setPid} />
+    <svg className="fx-chart" viewBox="0 0 320 120" role="img" aria-label={'График цены: ' + p.name}>
+      <polyline points={xy} fill="none" stroke="var(--color-fill)" strokeWidth="2.5" strokeLinejoin="round" /></svg>
+    <div className="fx-res"><span>Сейчас</span><b>{fmt(p.price)}</b></div>
+    <div className="fx-res"><span>Максимум за период</span><b>{fmt(mx)}</b></div>
+    {drop > 0 && <p className="fx-ok">Цена ниже максимума на {drop}%.</p>}
+    <button type="button" className={'button ' + (watch[pid] ? 'button--secondary' : 'button--primary')}
+      onClick={() => setWatch({ ...watch, [pid]: !watch[pid] })}>{watch[pid] ? 'Вы следите за ценой' : 'Следить за ценой'}</button>
+  </Card>;
+}
+
+/* 7. Трекер заявки: хук, имитирующий поток событий с сервера */
+const STEPS = ['Заявка принята', 'Собирается', 'Передан в доставку', 'В пути', 'Доставлен'];
+function useStream(n, ms) {
+  const [i, setI] = useState(0), [run, setRun] = useState(0);
+  useEffect(() => {
+    setI(0);
+    const t = setInterval(() => setI(v => { if (v >= n - 1) { clearInterval(t); return v; } return v + 1; }), ms);
+    return () => clearInterval(t);
+  }, [run]);
+  return [i, () => setRun(r => r + 1)];
+}
+function Tracker() {
+  const [i, restart] = useStream(STEPS.length, 2000);
+  return <Card title="Статус заявки №1042" hint="Статус обновляется сам. Сейчас это имитация таймером, позже её заменит SSE с Go-сервера.">
+    <ul className="fx-tl" aria-live="polite">{STEPS.map((s, k) => <li key={s} className={k <= i ? 'is-done' + (k === i ? ' is-now' : '') : ''}>{s}</li>)}</ul>
+    <button type="button" className="button button--secondary button--small" onClick={restart}>Показать ещё раз</button>
+  </Card>;
+}
+
+/* 8. Админ-панель: CRUD */
+function Admin() {
+  const [list, setList] = useState(CATALOG.map(({ id, name, price }) => ({ id, name, price })));
+  const [f, setF] = useState({ id: null, name: '', price: '' }), [del, setDel] = useState(null), [sort, setSort] = useState('name');
+  const rows = [...list].sort((a, b) => sort === 'price' ? a.price - b.price : a.name.localeCompare(b.name));
+  const save = () => {
+    if (!f.name.trim() || !(+f.price > 0)) return;
+    setList(f.id ? list.map(p => p.id === f.id ? { ...p, name: f.name, price: +f.price } : p) : [...list, { id: 'new-' + Date.now(), name: f.name, price: +f.price }]);
+    setF({ id: null, name: '', price: '' });
+  };
+  return <Card title="Админ-панель" hint="Добавление, правка и удаление товаров. Изменения живут до перезагрузки страницы.">
+    <div className="fx-row">
+      <input placeholder="Название" aria-label="Название" value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />{' '}
+      <input placeholder="Цена" aria-label="Цена" type="number" style={{ width: 120 }} value={f.price} onChange={e => setF({ ...f, price: e.target.value })} />{' '}
+      <button type="button" className="button button--primary" onClick={save}>{f.id ? 'Сохранить' : 'Добавить'}</button>
+    </div>
+    <div className="fx-scroll"><table className="fx-table"><thead><tr>
+      <th><button type="button" className="fx-chip" onClick={() => setSort('name')}>Название</button></th>
+      <th><button type="button" className="fx-chip" onClick={() => setSort('price')}>Цена</button></th><th></th></tr></thead>
+      <tbody>{rows.map(p => <tr key={p.id}><td>{p.name}</td><td>{fmt(p.price)}</td><td>
+        {del === p.id
+          ? <><button type="button" className="fx-danger" onClick={() => { setList(list.filter(x => x.id !== p.id)); setDel(null); }}>Удалить?</button>{' '}
+              <button type="button" className="fx-chip" onClick={() => setDel(null)}>Отмена</button></>
+          : <><button type="button" className="fx-chip" onClick={() => setF({ id: p.id, name: p.name, price: p.price })}>Изменить</button>
+              <button type="button" className="fx-chip" onClick={() => setDel(p.id)}>Удалить</button></>}
+      </td></tr>)}</tbody></table></div>
+  </Card>;
+}
+
+/* Доступ администратора: вход по логину и паролю (хранится только хэш), сессия живёт до закрытия вкладки */
+const ADMIN_LOGIN = 'admin';
+const ADMIN_HASH = '758b194bf35779b268ac4999c32a54b62bf387762c2e3c32f963ba4397455a2b';
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+const readAdmin = () => { try { return sessionStorage.getItem('fx_admin') === '1'; } catch (e) { return false; } };
+const writeAdmin = v => { try { v ? sessionStorage.setItem('fx_admin', '1') : sessionStorage.removeItem('fx_admin'); } catch (e) {} };
+
+function AdminLogin({ onOk, onCancel }) {
+  const [login, setLogin] = useState(''), [pass, setPass] = useState(''), [err, setErr] = useState('');
+  const submit = async e => {
+    e.preventDefault();
+    if (!window.crypto || !crypto.subtle) { setErr('Вход работает только по https или на localhost.'); return; }
+    const ok = login.trim() === ADMIN_LOGIN && (await sha256(pass)) === ADMIN_HASH;
+    if (ok) onOk(); else setErr('Неверный логин или пароль.');
+  };
+  return <form className="fx-card" onSubmit={submit} style={{ marginTop: 16 }}>
+    <h2>Вход для администратора</h2>
+    <p className="fx-hint">Админ-панель доступна только после входа.</p>
+    <div className="fx-row">
+      <input placeholder="Логин" aria-label="Логин" autoComplete="username" value={login} onChange={e => setLogin(e.target.value)} />{' '}
+      <input placeholder="Пароль" aria-label="Пароль" type="password" autoComplete="current-password" value={pass} onChange={e => setPass(e.target.value)} />
+    </div>
+    {err && <p role="alert" style={{ color: 'var(--color-danger)' }}>{err}</p>}
+    <button type="submit" className="button button--primary">Войти</button>{' '}
+    <button type="button" className="button button--secondary" onClick={onCancel}>Отмена</button>
+  </form>;
+}
+
+const PUBLIC_TABS = [['Конфигуратор', Configurator], ['Trade-in', TradeIn], ['Рассрочка', Installment], ['Подборщик', Quiz],
+  ['Комплект', Bundle], ['История цены', PriceHistory], ['Статус заявки', Tracker]];
+function App() {
+  const [isAdmin, setIsAdmin] = useState(readAdmin), [showLogin, setShowLogin] = useState(false);
+  const tabs = isAdmin ? [...PUBLIC_TABS, ['Админка', Admin]] : PUBLIC_TABS;
+  const [t, setT] = useState(() => { const n = parseInt(location.hash.replace('#tab-', ''), 10); return n >= 1 && n <= PUBLIC_TABS.length ? n - 1 : 0; });
+  const pick = i => { setT(i); history.replaceState(null, '', '#tab-' + (i + 1)); };
+  const C = tabs[Math.min(t, tabs.length - 1)][1];
+  const logout = () => { writeAdmin(false); setIsAdmin(false); pick(0); };
+  return <div>
+    <div className="fx-tabs" role="tablist" aria-label="Сервисы">
+      {tabs.map(([n], i) => <button type="button" key={n} role="tab" className="fx-tab" aria-selected={t === i} onClick={() => pick(i)}>{n}</button>)}
+    </div>
+    <C key={t} />
+    <p className="fx-muted" style={{ marginTop: 16 }}>
+      {isAdmin
+        ? <>Вы вошли как администратор. <button type="button" className="button button--secondary button--small" onClick={logout}>Выйти</button></>
+        : <button type="button" className="button button--secondary button--small" onClick={() => setShowLogin(v => !v)}>Вход для администратора</button>}
+    </p>
+    {!isAdmin && showLogin && <AdminLogin onCancel={() => setShowLogin(false)}
+      onOk={() => { writeAdmin(true); setIsAdmin(true); setShowLogin(false); pick(PUBLIC_TABS.length); }} />}
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('react-root')).render(<App />);
+  </script>
+</body>
+</html>

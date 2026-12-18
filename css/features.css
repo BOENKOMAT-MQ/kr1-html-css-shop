@@ -1,0 +1,33 @@
+/* Страница «Сервисы» (features.html): React-фичи. Использует переменные из style.css, поэтому тёмная тема работает сама */
+.fx-tabs{display:flex;gap:var(--space-sm);overflow-x:auto;padding:0 0 var(--space-sm);margin:0 0 var(--space-md)}
+.fx-tab{flex:none;border:1px solid var(--color-border);background:var(--color-card);color:var(--color-text);border-radius:var(--radius-pill);padding:8px 16px;font:inherit;font-size:.92rem;cursor:pointer}
+.fx-tab[aria-selected="true"]{background:var(--color-fill);border-color:var(--color-fill);color:#fff}
+.fx-card{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-lg);max-width:760px}
+.fx-card h2{margin:0 0 4px;font-size:1.35rem}
+.fx-hint{color:var(--color-muted);margin:0 0 var(--space-md)}
+.fx-row{margin:var(--space-md) 0}
+.fx-row>b{display:block;font-size:.88rem;color:var(--color-muted);font-weight:600;margin-bottom:6px}
+.fx-chip{border:1px solid var(--color-border);background:var(--color-card);color:var(--color-text);border-radius:var(--radius-sm);padding:8px 14px;margin:0 6px 6px 0;font:inherit;cursor:pointer}
+.fx-chip[aria-pressed="true"],.fx-chip.is-on{background:var(--color-surface-accent);border-color:var(--color-primary);color:var(--color-primary);font-weight:600}
+.fx-big{font-size:2rem;font-weight:700;margin:var(--space-sm) 0}
+.fx-ok{color:var(--color-success)}.fx-muted{color:var(--color-muted)}
+.fx-card input[type=range]{width:100%}
+.fx-card input:not([type=range]),.fx-card select{font:inherit;padding:9px 12px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);max-width:100%}
+.fx-thumb{width:96px;height:96px;object-fit:contain;border-radius:var(--radius-md);background:var(--color-media);border:3px solid var(--color-border);padding:4px}
+.fx-prog{height:6px;background:var(--color-border);border-radius:3px;margin-bottom:var(--space-md)}
+.fx-prog i{display:block;height:100%;background:var(--color-fill);border-radius:3px;transition:width .3s}
+.fx-zone{border:2px dashed var(--color-border);border-radius:var(--radius-md);min-height:84px;padding:10px;margin:var(--space-sm) 0}
+.fx-zone.is-over{border-color:var(--color-primary);background:var(--color-surface-accent)}
+.fx-tl{list-style:none;padding:0;margin:var(--space-md) 0}
+.fx-tl li{padding:6px 0 6px 28px;position:relative;color:var(--color-muted)}
+.fx-tl li::before{content:"";position:absolute;left:4px;top:12px;width:12px;height:12px;border-radius:50%;border:2px solid var(--color-border);background:var(--color-card)}
+.fx-tl li.is-done{color:var(--color-text)}
+.fx-tl li.is-done::before{background:var(--color-success-fill);border-color:var(--color-success-fill)}
+.fx-tl li.is-now{font-weight:700}
+.fx-scroll{overflow-x:auto}
+.fx-table{width:100%;border-collapse:collapse}
+.fx-table th,.fx-table td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--color-border);white-space:nowrap}
+.fx-res{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--color-border)}
+.fx-res img{width:36px;height:36px;object-fit:contain;vertical-align:middle;margin-right:8px}
+.fx-chart{width:100%;height:auto;margin:var(--space-sm) 0}
+.fx-danger{background:var(--color-danger-fill);color:#fff;border:0;border-radius:var(--radius-sm);padding:8px 14px;font:inherit;cursor:pointer}
